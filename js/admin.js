@@ -374,9 +374,8 @@
 
     cardsGrid.innerHTML = filtered
       .map((item) => {
-        const tags = Array.isArray(item.tags) ? item.tags : [];
         return `
-          <article class="admin-card${item.ativo ? '' : ' is-hidden-item'}" data-card-id="${item.id}">
+          <article class="admin-card${item.ativo ? '' : ' is-hidden-item'}" data-card-id="${item.id}" title="${escapeHtml(item.titulo)}">
             <div class="admin-card-thumb">
               <img src="${escapeHtml(item.imagem_url)}" alt="${escapeHtml(item.titulo)}" loading="lazy">
               <div class="admin-badges">
@@ -386,23 +385,6 @@
                 </div>
                 <span class="status-pill status-pill--order">#${item.ordem}</span>
               </div>
-            </div>
-            <div class="admin-card-body">
-              <div class="admin-card-kicker">
-                <span>${escapeHtml(item.categoria_label)}</span>
-                <span>${escapeHtml(item.cidade || 'Ipatinga · MG')}</span>
-              </div>
-              <h3>${escapeHtml(item.titulo)}</h3>
-              ${item.subtitulo ? `<div class="admin-card-sub">${escapeHtml(item.subtitulo)}</div>` : ''}
-              <p class="admin-card-desc">${escapeHtml(item.descricao || 'Sem descrição cadastrada.')}</p>
-              ${
-                tags.length > 0
-                  ? `<div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:auto; padding-top:0.4rem;">${tags
-                      .slice(0, 4)
-                      .map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`)
-                      .join('')}</div>`
-                  : ''
-              }
             </div>
             <div class="admin-card-actions">
               <button type="button" class="icon-action-btn icon-action-btn--primary" data-action="edit" data-id="${item.id}">
