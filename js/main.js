@@ -150,8 +150,6 @@
   }
 
   function renderPortfolioCardHtml(item, pageMeta) {
-    const tags = Array.isArray(item.tags) ? item.tags.slice(0, 5) : [];
-    const tagsHtml = tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('');
     const featuredClass = item.destaque ? ' portfolio-item--featured' : '';
     const catLabel = item.categoria_label || item.categoria || 'Projeto';
     const fullCatLabel = item.destaque ? `${catLabel} · Destaque` : catLabel;
@@ -161,6 +159,7 @@
         class="portfolio-item${featuredClass} reveal is-visible"
         tabindex="0"
         role="button"
+        aria-label="Ampliar ${escapeHtml(item.titulo)}"
         data-pf-item
         data-pf-context="${escapeHtml(pageMeta.context)}"
         data-pf-label-1="${escapeHtml(pageMeta.label1)}"
@@ -175,22 +174,12 @@
       >
         <div class="portfolio-thumb">
           <img src="${escapeHtml(item.imagem_url)}" alt="${escapeHtml(item.titulo)}" loading="lazy">
-          <span class="portfolio-cat-badge">${escapeHtml(catLabel)}</span>
           <div class="portfolio-thumb-overlay">
             <span class="portfolio-zoom-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-              Ampliar projeto
+              Ampliar
             </span>
           </div>
-        </div>
-        <div class="portfolio-meta">
-          <div class="portfolio-meta-top">
-            <span>${escapeHtml(item.subtitulo || catLabel)}</span>
-            <span>${escapeHtml(item.cidade || 'Ipatinga · MG')}</span>
-          </div>
-          <h3>${escapeHtml(item.titulo)}</h3>
-          <p>${escapeHtml(item.descricao || '')}</p>
-          ${tagsHtml ? `<div class="portfolio-specs">${tagsHtml}</div>` : ''}
         </div>
       </article>
     `;
