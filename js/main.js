@@ -1,15 +1,45 @@
 /* ==========================================================================
-   Vale Gráfica — Interactive Scripts
-   Navigation, Scroll Reveals, FAQ Accordions, Calculators & Forms
+   Vale Gráfica — Interactive Scripts & Supabase Integration
+   Navigation, Scroll Reveals, FAQ Accordions, Calculators & Lead Storage
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const WHATSAPP_NUMBER = '5531999990000';
+  const SUPABASE_URL = 'https://gyzedelstkkwczzddsas.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Bb0di-iRPxV916nTZC2rmw_GzjscpB_';
 
   function buildWhatsAppUrl(message) {
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  async function saveOrcamentoToSupabase(payload) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/orcamentos`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({
+        origem: payload.origem || 'contato',
+        nome: payload.nome,
+        telefone: payload.telefone,
+        cidade: payload.cidade || 'Ipatinga',
+        servico: payload.servico,
+        detalhes: payload.detalhes || null,
+        dados_simulacao: payload.dados_simulacao || null,
+        status: 'novo',
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => '');
+      throw new Error(`Erro Supabase (${response.status}): ${errorText}`);
+    }
+
+    return true;
   }
 
   /* 1. Sticky Header Elevation */
@@ -74,7 +104,6 @@
 
     trigger.addEventListener('click', () => {
       const isOpen = item.classList.contains('is-open');
-      // Close siblings in same list
       const parentList = item.closest('.faq-list');
       if (parentList) {
         parentList.querySelectorAll('.faq-item.is-open').forEach((openItem) => {
@@ -94,13 +123,14 @@
     });
   });
 
-  /* 5. Envelopamento de Veículos — Interactive Estimator */
+  /* 5. Envelopamento de Veículos — Interactive Estimator + Supabase Save */
   const wrapTool = document.querySelector('[data-wrap-estimator]');
   if (wrapTool) {
     const state = {
       vehicle: 'hatch',
       coverage: 'parcial',
       finish: 'fosco',
+      lastEstimate: null,
     };
 
     const vehicleLabels = {
@@ -148,8 +178,7 @@
       carbono: { label: 'Fibra de Carbono 4D', mult: 1.12 },
     };
 
-    const formatBRL = (val) =>
-      Math.round(val / 50) * 50;
+    const formatBRL = (val) => Math.round(val / 50) * 50;
 
     const updateWrapEstimate = () => {
       const v = vehicleLabels[state.vehicle];
@@ -159,6 +188,17 @@
       const minPrice = formatBRL(c.baseMin * v.mult * f.mult);
       const maxPrice = formatBRL(c.baseMax * v.mult * f.mult);
       const estDays = Math.max(1, Math.round(v.days * c.daysFactor));
+      const rangeStr = `R$ ${minPrice.toLocaleString('pt-BR')} – R$ ${maxPrice.toLocaleString('pt-BR')}`;
+      const daysStr = estDays === 1 ? '1 dia útil' : `${estDays} a ${estDays + 1} dias úteis`;
+
+      state.lastEstimate = {
+        veiculo: v.label,
+        cobertura: c.label,
+        acabamento: f.label,
+        faixa_estimada: rangeStr,
+        prazo_medio: daysStr,
+        material: c.vinyl,
+      };
 
       const rangeEl = wrapTool.querySelector('[data-wrap-range]');
       const daysEl = wrapTool.querySelector('[data-wrap-days]');
@@ -167,18 +207,14 @@
       const finishOut = wrapTool.querySelector('[data-wrap-finish-out]');
       const waBtn = wrapTool.querySelector('[data-wrap-wa]');
 
-      if (rangeEl) {
-        rangeEl.textContent = `R$ ${minPrice.toLocaleString('pt-BR')} – R$ ${maxPrice.toLocaleString('pt-BR')}`;
-      }
-      if (daysEl) {
-        daysEl.textContent = estDays === 1 ? '1 dia útil' : `${estDays} a ${estDays + 1} dias úteis`;
-      }
+      if (rangeEl) rangeEl.textContent = rangeStr;
+      if (daysEl) daysEl.textContent = daysStr;
       if (vinylEl) vinylEl.textContent = c.vinyl;
       if (vehicleOut) vehicleOut.textContent = v.label;
       if (finishOut) finishOut.textContent = `${c.label} · ${f.label}`;
 
       if (waBtn) {
-        const msg = `Olá, Vale Gráfica! Fiz uma simulação no site para Envelopamento de Veículos em Ipatinga/Vale do Aço:\n• Veículo: ${v.label}\n• Cobertura: ${c.label}\n• Acabamento: ${f.label}\nGostaria de um orçamento exato.`;
+        const msg = `Olá, Vale Gráfica! Fiz uma simulação no site para Envelopamento de Veículos em Ipatinga/Vale do Aço:\n• Veículo: ${v.label}\n• Cobertura: ${c.label}\n• Acabamento: ${f.label}\n• Estimativa exibida: ${rangeStr}\nGostaria de um orçamento exato.`;
         waBtn.href = buildWhatsAppUrl(msg);
       }
     };
@@ -197,10 +233,55 @@
       });
     });
 
+    const wrapLeadForm = wrapTool.querySelector('[data-wrap-lead-form]');
+    if (wrapLeadForm) {
+      const feedback = wrapLeadForm.querySelector('[data-sim-feedback]');
+      const submitBtn = wrapLeadForm.querySelector('button[type="submit"]');
+
+      wrapLeadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(wrapLeadForm);
+        const nome = (fd.get('nome') || '').toString().trim();
+        const telefone = (fd.get('telefone') || '').toString().trim();
+
+        if (nome.length < 2 || telefone.length < 8) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando simulação...';
+
+        try {
+          await saveOrcamentoToSupabase({
+            origem: 'envelopamento',
+            nome,
+            telefone,
+            cidade: 'Ipatinga / Vale do Aço',
+            servico: `Envelopamento: ${state.lastEstimate.veiculo} (${state.lastEstimate.cobertura})`,
+            detalhes: `Simulação salva: ${state.lastEstimate.acabamento} · ${state.lastEstimate.faixa_estimada}`,
+            dados_simulacao: state.lastEstimate,
+          });
+
+          if (feedback) {
+            feedback.textContent = 'Simulação registrada no sistema! Nossa equipe em Ipatinga entrará em contato.';
+            feedback.style.display = 'block';
+          }
+          wrapLeadForm.reset();
+        } catch (err) {
+          console.error(err);
+          if (feedback) {
+            feedback.textContent = 'Não foi possível salvar agora — clique no botão verde acima para falar direto no WhatsApp.';
+            feedback.style.display = 'block';
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Salvar Simulação e Pedir Retorno';
+        }
+      });
+    }
+
     updateWrapEstimate();
   }
 
-  /* 6. Papel de Parede — Style Filter & m² Calculator */
+  /* 6. Papel de Parede — Style Filter & m² Calculator + Supabase Save */
   const filterTabs = document.querySelectorAll('[data-wp-filter]');
   const wallpaperCards = document.querySelectorAll('[data-wp-category]');
 
@@ -228,15 +309,24 @@
     const stripsOut = wallCalc.querySelector('[data-wall-strips]');
     const finishOut = wallCalc.querySelector('[data-wall-finish-out]');
     const waBtn = wallCalc.querySelector('[data-wall-wa]');
+    let lastWallData = null;
 
     const updateWallCalc = () => {
       const w = Math.max(0.5, parseFloat(widthInput.value) || 0);
       const h = Math.max(0.5, parseFloat(heightInput.value) || 0);
       const area = w * h;
       const areaWithMargin = area * 1.1;
-      // Standard printable vertical strip width = 0.60m (or 1.00m wide format panels)
       const strips = Math.max(1, Math.ceil(w / 0.6));
       const finishLabel = finishSelect.options[finishSelect.selectedIndex].text;
+
+      lastWallData = {
+        largura_m: Number(w.toFixed(2)),
+        altura_m: Number(h.toFixed(2)),
+        area_m2: Number(area.toFixed(2)),
+        area_com_margem_m2: Number(areaWithMargin.toFixed(2)),
+        faixas_60cm: strips,
+        acabamento: finishLabel,
+      };
 
       if (areaOut) areaOut.textContent = `${area.toFixed(2).replace('.', ',')} m²`;
       if (marginOut) marginOut.textContent = `${areaWithMargin.toFixed(2).replace('.', ',')} m² (c/ margem 10%)`;
@@ -254,16 +344,64 @@
       if (input) input.addEventListener('change', updateWallCalc);
     });
 
+    const wallLeadForm = wallCalc.querySelector('[data-wall-lead-form]');
+    if (wallLeadForm) {
+      const feedback = wallLeadForm.querySelector('[data-sim-feedback]');
+      const submitBtn = wallLeadForm.querySelector('button[type="submit"]');
+
+      wallLeadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(wallLeadForm);
+        const nome = (fd.get('nome') || '').toString().trim();
+        const telefone = (fd.get('telefone') || '').toString().trim();
+
+        if (nome.length < 2 || telefone.length < 8) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando cálculo...';
+
+        try {
+          await saveOrcamentoToSupabase({
+            origem: 'papel_de_parede',
+            nome,
+            telefone,
+            cidade: 'Ipatinga / Vale do Aço',
+            servico: `Papel de Parede (${lastWallData.area_m2} m²)`,
+            detalhes: `Parede ${lastWallData.largura_m}m x ${lastWallData.altura_m}m · ${lastWallData.acabamento}`,
+            dados_simulacao: lastWallData,
+          });
+
+          if (feedback) {
+            feedback.textContent = 'Medidas registradas no sistema! Enviaremos seu orçamento em breve.';
+            feedback.style.display = 'block';
+          }
+          wallLeadForm.reset();
+        } catch (err) {
+          console.error(err);
+          if (feedback) {
+            feedback.textContent = 'Não foi possível salvar agora — clique no botão verde acima para falar direto no WhatsApp.';
+            feedback.style.display = 'block';
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Salvar Medidas e Pedir Orçamento';
+        }
+      });
+    }
+
     updateWallCalc();
   }
 
-  /* 7. Contact / Quote Form Handler */
+  /* 7. Contact / Quote Form Handler with Supabase Persistence */
   const quoteForm = document.querySelector('[data-quote-form]');
   if (quoteForm) {
     const statusBox = quoteForm.querySelector('[data-form-status]');
+    const statusTitle = quoteForm.querySelector('[data-form-status-title]');
+    const statusText = quoteForm.querySelector('[data-form-status-text]');
     const waDirectLink = quoteForm.querySelector('[data-form-wa-link]');
+    const submitBtn = quoteForm.querySelector('button[type="submit"]');
 
-    quoteForm.addEventListener('submit', (e) => {
+    quoteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const formData = new FormData(quoteForm);
       const nome = (formData.get('nome') || '').toString().trim();
@@ -279,9 +417,44 @@
         waDirectLink.href = waUrl;
       }
 
-      if (statusBox) {
-        statusBox.classList.add('is-visible');
-        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando orçamento...';
+      }
+
+      try {
+        await saveOrcamentoToSupabase({
+          origem: 'contato',
+          nome,
+          telefone,
+          cidade,
+          servico,
+          detalhes,
+        });
+
+        if (statusTitle) statusTitle.textContent = 'Orçamento registrado com sucesso!';
+        if (statusText) {
+          statusText.textContent =
+            'Seus dados foram salvos no nosso sistema em Ipatinga. Se preferir atendimento imediato, clique abaixo para abrir no WhatsApp:';
+        }
+        quoteForm.reset();
+      } catch (err) {
+        console.error(err);
+        if (statusTitle) statusTitle.textContent = 'Briefing pronto para envio!';
+        if (statusText) {
+          statusText.textContent =
+            'Clique no botão abaixo para enviar sua mensagem formatada diretamente para o nosso WhatsApp em Ipatinga:';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML =
+            'Enviar Orçamento <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+        }
+        if (statusBox) {
+          statusBox.classList.add('is-visible');
+          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
     });
   }
