@@ -42,15 +42,27 @@
     return true;
   }
 
-  /* 1. Sticky Header Elevation */
+  /* 1. Sticky Header Elevation & Scroll-to-Top Button */
   const header = document.querySelector('.site-header');
-  if (header) {
-    const onScroll = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+  const scrollTopBtn = document.createElement('button');
+  scrollTopBtn.type = 'button';
+  scrollTopBtn.className = 'scroll-top-btn';
+  scrollTopBtn.setAttribute('aria-label', 'Voltar ao início da página');
+  scrollTopBtn.setAttribute('title', 'Voltar ao topo');
+  scrollTopBtn.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  document.body.appendChild(scrollTopBtn);
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const onScroll = () => {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
+    scrollTopBtn.classList.toggle('is-visible', window.scrollY > 320);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* 2. Mobile Navigation Drawer */
   const menuToggle = document.querySelector('[data-menu-toggle]');

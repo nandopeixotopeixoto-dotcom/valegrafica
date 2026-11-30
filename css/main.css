@@ -755,32 +755,77 @@ ul, ol {
   border: 1px solid var(--border-dark-strong);
 }
 
-/* Floating WhatsApp Button */
+/* Floating Action Buttons (WhatsApp Icon-Only + Scroll to Top) */
 .wa-float {
   position: fixed;
   right: 1.35rem;
   bottom: 1.35rem;
   z-index: 90;
+  width: 56px;
+  height: 56px;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.82rem 1.2rem;
-  border-radius: var(--radius-pill);
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
   background: var(--wa-green);
   color: #FFFFFF;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(22, 163, 74, 0.36);
-  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  box-shadow: 0 12px 30px rgba(22, 163, 74, 0.38);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .wa-float:hover {
   background: var(--wa-green-hover);
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 16px 34px rgba(22, 163, 74, 0.46);
 }
 
 .wa-float svg {
+  width: 28px;
+  height: 28px;
+}
+
+.wa-float span {
+  display: none;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 5.55rem;
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  margin-right: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(7, 22, 44, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--transition-base), transform var(--transition-base),
+              visibility var(--transition-base), background-color var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent-bright);
+  transform: translateY(-2px);
+}
+
+.scroll-top-btn svg {
   width: 20px;
   height: 20px;
 }
@@ -838,12 +883,18 @@ ul, ol {
     gap: 2rem;
   }
 
-  .wa-float span {
-    display: none;
+  .wa-float {
+    right: 1rem;
+    bottom: 1rem;
+    width: 52px;
+    height: 52px;
   }
 
-  .wa-float {
-    padding: 0.9rem;
-    border-radius: 50%;
+  .scroll-top-btn {
+    right: 1rem;
+    bottom: 4.95rem;
+    width: 44px;
+    height: 44px;
+    margin-right: 4px;
   }
 }
