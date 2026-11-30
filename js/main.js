@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const WHATSAPP_NUMBER = '5531999990000';
+  const WHATSAPP_NUMBER = '5531985861735';
   const SUPABASE_URL = 'https://gyzedelstkkwczzddsas.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Bb0di-iRPxV916nTZC2rmw_GzjscpB_';
 
