@@ -21,7 +21,7 @@
     <div class="auth-card">
       <div class="auth-logo-wrap">
         <img src="assets/logo-valegrafica.png" alt="Valegráfica">
-        <span class="eyebrow">Painel de Gestão de Portfólio</span>
+        <span class="eyebrow">Central de Gestão · Valegráfica®</span>
       </div>
 
       <div class="auth-tabs" role="tablist">
@@ -61,13 +61,23 @@
     <aside id="admin-sidebar" class="admin-sidebar">
       <div class="sidebar-brand">
         <img src="assets/logo-valegrafica-dark.png" alt="Valegráfica">
-        <span class="sidebar-badge">Painel Online · Supabase</span>
+        <span class="sidebar-badge">Central Online · Supabase</span>
       </div>
+
+      <nav class="sidebar-group" aria-label="Principal">
+        <span class="sidebar-group-title">Geral</span>
+        <button type="button" class="sidebar-btn is-active" data-tab-btn="dashboard">
+          <span class="sidebar-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Visão Geral
+          </span>
+        </button>
+      </nav>
 
       <nav class="sidebar-group" aria-label="Páginas de Portfólio">
         <span class="sidebar-group-title">Portfólio do Site</span>
 
-        <button type="button" class="sidebar-btn is-active" data-tab-btn="envelopamento">
+        <button type="button" class="sidebar-btn" data-tab-btn="envelopamento">
           <span class="sidebar-btn-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
             Envelopamento
@@ -92,15 +102,22 @@
         </button>
       </nav>
 
-      <nav class="sidebar-group" aria-label="Comercial">
-        <span class="sidebar-group-title">Comercial</span>
+      <nav class="sidebar-group" aria-label="Comercial e Sistema">
+        <span class="sidebar-group-title">Comercial &amp; Site</span>
 
         <button type="button" class="sidebar-btn" data-tab-btn="orcamentos">
           <span class="sidebar-btn-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Orçamentos
+            Orçamentos (CRM)
           </span>
           <span id="count-orcamentos" class="sidebar-pill sidebar-pill--accent">0</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" data-tab-btn="configuracoes">
+          <span class="sidebar-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            Configurações do Site
+          </span>
         </button>
       </nav>
 
@@ -123,17 +140,26 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
           </button>
           <div>
-            <h1 id="topbar-title" class="topbar-title">Envelopamento de Veículos</h1>
-            <p id="topbar-sub" class="topbar-sub">Gerencie fotos, categorias e descrições em tempo real.</p>
+            <h1 id="topbar-title" class="topbar-title">Visão Geral</h1>
+            <p id="topbar-sub" class="topbar-sub">Resumo completo do site, portfólio e orçamentos em tempo real.</p>
           </div>
         </div>
 
         <div class="btn-group">
-          <a id="btn-view-live" href="envelopamento.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+          <button id="btn-refresh" type="button" class="btn btn--outline btn--sm" title="Recarregar dados">
+            ↻ Atualizar
+          </button>
+          <a id="btn-view-live" href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
             Ver Página ↗
           </a>
+          <button id="btn-bulk-upload" type="button" class="btn btn--dark btn--sm" style="display: none;">
+            + Várias Fotos
+          </button>
           <button id="btn-add-project" type="button" class="btn btn--primary btn--sm">
-            + Adicionar Projeto
+            + Adicionar Foto
+          </button>
+          <button id="btn-export-csv" type="button" class="btn btn--dark btn--sm" style="display: none;">
+            ↓ Exportar Excel (.CSV)
           </button>
         </div>
       </header>
@@ -142,38 +168,190 @@
         <!-- KPI Cards -->
         <section class="kpi-grid" aria-label="Resumo">
           <div class="kpi-card">
-            <span class="kpi-label">Projetos na Página</span>
+            <span id="kpi-1-label" class="kpi-label">Total de Fotos</span>
             <strong id="kpi-total" class="kpi-value">0</strong>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Visíveis no Site</span>
+            <span id="kpi-2-label" class="kpi-label">Visíveis no Site</span>
             <strong id="kpi-active" class="kpi-value">0</strong>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Em Destaque ★</span>
+            <span id="kpi-3-label" class="kpi-label">Em Destaque ★</span>
             <strong id="kpi-featured" class="kpi-value">0</strong>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Orçamentos Novos</span>
+            <span id="kpi-4-label" class="kpi-label">Orçamentos Novos</span>
             <strong id="kpi-leads" class="kpi-value">0</strong>
           </div>
         </section>
 
-        <!-- Portfolio Management View -->
-        <section id="portfolio-section" style="display: grid; gap: 1.25rem;">
+        <!-- 1. Executive Dashboard View -->
+        <section id="dashboard-section" class="dash-grid">
+          <div style="display: grid; gap: 1.25rem; align-content: start;">
+            <div class="dash-panel">
+              <div class="dash-panel-head">
+                <h2>Ações Rápidas</h2>
+                <span class="mono-tag" style="color: var(--ink-muted);">1 CLIQUE</span>
+              </div>
+              <div class="quick-actions-grid">
+                <button type="button" class="quick-action-tile" data-quick-add="envelopamento">
+                  <strong>+ Foto Envelopamento</strong>
+                  <span>Adicionar veículo ou frota</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-quick-add="papel_de_parede">
+                  <strong>+ Foto Papel de Parede</strong>
+                  <span>Adicionar ambiente decorado</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-quick-add="logomarcas">
+                  <strong>+ Projeto Logomarca</strong>
+                  <span>Adicionar marca criada</span>
+                </button>
+                <button type="button" class="quick-action-tile" data-quick-bulk="envelopamento">
+                  <strong>↑ Envio em Lote</strong>
+                  <span>Subir várias fotos de uma vez</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="dash-panel">
+              <div class="dash-panel-head">
+                <h2>Distribuição do Portfólio</h2>
+                <span class="mono-tag" style="color: var(--ink-muted);">AO VIVO</span>
+              </div>
+              <div id="dash-bars" class="bar-chart"></div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-panel-head">
+              <h2>Últimos Orçamentos Recebidos</h2>
+              <button type="button" class="btn btn--outline btn--sm" data-tab-btn="orcamentos">Ver todos →</button>
+            </div>
+            <div id="dash-recent-leads" style="display: grid; gap: 0.75rem;"></div>
+          </div>
+        </section>
+
+        <!-- 2. Portfolio Management View -->
+        <section id="portfolio-section" style="display: none; gap: 1.15rem;">
           <div class="admin-toolbar">
             <input id="admin-search" type="search" class="form-input admin-search" placeholder="Buscar por título, veículo, ambiente ou cidade...">
-            <select id="admin-cat-filter" class="form-select" style="width: auto; min-width: 210px;">
+            <select id="admin-cat-filter" class="form-select" style="width: auto; min-width: 195px;">
               <option value="todos">Todas as categorias</option>
             </select>
+            <select id="admin-status-filter" class="form-select" style="width: auto; min-width: 165px;">
+              <option value="todos">Todos os status</option>
+              <option value="visiveis">Somente visíveis</option>
+              <option value="ocultos">Somente ocultos</option>
+              <option value="destaque">Somente destaque ★</option>
+            </select>
+          </div>
+
+          <div id="bulk-bar" class="bulk-bar">
+            <strong id="bulk-count">0 selecionados</strong>
+            <div class="btn-group">
+              <button type="button" class="btn btn--outline-light btn--sm" data-bulk-action="show">Exibir</button>
+              <button type="button" class="btn btn--outline-light btn--sm" data-bulk-action="hide">Ocultar</button>
+              <button type="button" class="btn btn--sm" style="background: #DC2626; color: #FFFFFF;" data-bulk-action="delete">Excluir Selecionados</button>
+              <button type="button" class="btn btn--outline-light btn--sm" data-bulk-action="clear">Limpar</button>
+            </div>
           </div>
 
           <div id="admin-cards-grid" class="admin-cards-grid"></div>
         </section>
 
-        <!-- Leads Management View -->
-        <section id="leads-section" style="display: none; gap: 1rem;">
+        <!-- 3. CRM Leads Management View -->
+        <section id="leads-section" style="display: none; gap: 1.1rem;">
+          <div class="admin-toolbar">
+            <input id="leads-search" type="search" class="form-input admin-search" placeholder="Buscar cliente por nome, telefone, cidade ou serviço...">
+            <select id="leads-status-filter" class="form-select" style="width: auto; min-width: 190px;">
+              <option value="todos">Todos os status</option>
+              <option value="novo">Novos</option>
+              <option value="em_atendimento">Em atendimento</option>
+              <option value="orcado">Orçados</option>
+              <option value="fechado">Fechados</option>
+              <option value="arquivado">Arquivados</option>
+            </select>
+          </div>
           <div id="leads-list" class="leads-list"></div>
+        </section>
+
+        <!-- 4. Live Site Settings View -->
+        <section id="settings-section" style="display: none;">
+          <form id="settings-form" style="display: grid; gap: 1.25rem;">
+            <div class="settings-grid">
+              <div class="settings-card">
+                <h2>Contato &amp; Canais Oficiais</h2>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-wa-num">Número WhatsApp (somente dígitos com 55 + DDD)</label>
+                  <input id="cfg-wa-num" type="text" class="form-input" placeholder="5531989126504" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-wa-fmt">WhatsApp Exibido no Site</label>
+                  <input id="cfg-wa-fmt" type="text" class="form-input" placeholder="(31) 98912-6504" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-email">E-mail Comercial</label>
+                  <input id="cfg-email" type="email" class="form-input" placeholder="contato@valegrafica.com.br" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-horario">Horário de Atendimento</label>
+                  <input id="cfg-horario" type="text" class="form-input" placeholder="Seg–Sex 08h às 18h · Sáb 08h às 12h" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-instagram">Link do Instagram (opcional)</label>
+                  <input id="cfg-instagram" type="url" class="form-input" placeholder="https://instagram.com/valegrafica">
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <h2>Página Inicial (Textos &amp; Indicadores)</h2>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-hero-titulo">Título Principal da Home</label>
+                  <input id="cfg-hero-titulo" type="text" class="form-input" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="cfg-hero-sub">Subtítulo da Home</label>
+                  <textarea id="cfg-hero-sub" class="form-textarea" style="min-height: 90px;" required></textarea>
+                </div>
+                <div class="input-row">
+                  <div class="field-group">
+                    <label class="field-label" for="cfg-s1-v">Número 1</label>
+                    <input id="cfg-s1-v" type="text" class="form-input" placeholder="+1.400">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cfg-s1-l">Legenda 1</label>
+                    <input id="cfg-s1-l" type="text" class="form-input" placeholder="Veículos e frotas plotados">
+                  </div>
+                </div>
+                <div class="input-row">
+                  <div class="field-group">
+                    <label class="field-label" for="cfg-s2-v">Número 2</label>
+                    <input id="cfg-s2-v" type="text" class="form-input" placeholder="1440 DPI">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cfg-s2-l">Legenda 2</label>
+                    <input id="cfg-s2-l" type="text" class="form-input" placeholder="Impressão Eco-Solvente UV">
+                  </div>
+                </div>
+                <div class="input-row">
+                  <div class="field-group">
+                    <label class="field-label" for="cfg-s3-v">Número 3</label>
+                    <input id="cfg-s3-v" type="text" class="form-input" placeholder="4 cidades">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cfg-s3-l">Legenda 3</label>
+                    <input id="cfg-s3-l" type="text" class="form-input" placeholder="Instalação no Vale do Aço">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button id="btn-save-settings" type="submit" class="btn btn--primary">
+                Salvar Configurações ao Vivo
+              </button>
+            </div>
+          </form>
         </section>
       </main>
     </div>
@@ -184,12 +362,11 @@
     <div class="admin-modal-dialog">
       <div class="admin-modal-header">
         <h2 id="editor-modal-title" style="font-size: 1.35rem;">Adicionar Novo Projeto</h2>
-        <button type="button" class="lightbox-close" style="position: static;" data-close-editor aria-label="Fechar">&times;</button>
+        <button type="button" class="lightbox-close" style="position: static; background: #F1F5F9; color: var(--ink); border-color: var(--border-strong);" data-close-editor aria-label="Fechar">&times;</button>
       </div>
 
       <form id="editor-form" style="display: contents;">
         <div class="admin-modal-body">
-          <!-- Photo Upload Zone -->
           <div class="field-group">
             <span class="field-label">Foto do Projeto</span>
             <div id="upload-zone" class="upload-zone">
@@ -226,7 +403,7 @@
 
           <div class="field-group">
             <label class="field-label" for="f-titulo">Título do Projeto *</label>
-            <input id="f-titulo" type="text" class="form-input" placeholder="Ex.: Envelopamento Completo Fiat Fiorino — Frota Comercial" required minlength="2" maxlength="180">
+            <input id="f-titulo" type="text" class="form-input" placeholder="Ex.: Envelopamento Completo Fiat Fiorino" required minlength="2" maxlength="180">
           </div>
 
           <div class="input-row">
@@ -254,7 +431,7 @@
 
           <div class="field-group">
             <label class="field-label" for="f-descricao">Descrição Completa do Projeto</label>
-            <textarea id="f-descricao" class="form-textarea" style="min-height: 96px;" placeholder="Descreva os detalhes do trabalho, acabamento, cores e diferenciais..." maxlength="2000"></textarea>
+            <textarea id="f-descricao" class="form-textarea" style="min-height: 92px;" placeholder="Descreva os detalhes do trabalho, acabamento, cores e diferenciais..." maxlength="2000"></textarea>
           </div>
 
           <div class="input-row">
@@ -271,7 +448,7 @@
           <div class="toggle-row">
             <label class="toggle-check">
               <input id="f-destaque" type="checkbox">
-              Projeto em Destaque (card grande no topo)
+              Projeto em Destaque (card grande)
             </label>
             <label class="toggle-check">
               <input id="f-ativo" type="checkbox" checked>
@@ -288,16 +465,63 @@
     </div>
   </div>
 
+  <!-- Bulk Multi-Photo Upload Modal -->
+  <div id="bulk-modal" class="admin-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-modal-dialog" style="max-width: 600px;">
+      <div class="admin-modal-header">
+        <h2 style="font-size: 1.28rem;">Envio em Lote (Várias Fotos)</h2>
+        <button type="button" class="lightbox-close" style="position: static; background: #F1F5F9; color: var(--ink); border-color: var(--border-strong);" data-close-bulk aria-label="Fechar">&times;</button>
+      </div>
+      <form id="bulk-form" style="display: contents;">
+        <div class="admin-modal-body">
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="b-pagina">Página de destino</label>
+              <select id="b-pagina" class="form-select" required>
+                <option value="envelopamento">Envelopamento de Veículos</option>
+                <option value="papel_de_parede">Papel de Parede</option>
+                <option value="logomarcas">Criação de Logomarcas</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-categoria">Categoria</label>
+              <select id="b-categoria" class="form-select" required></select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="b-cidade">Cidade padrão</label>
+            <input id="b-cidade" type="text" class="form-input" list="cidades-vale" value="Ipatinga · MG">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="b-files">Selecione várias fotos de uma vez</label>
+            <input id="b-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" class="form-input" required>
+          </div>
+
+          <div id="bulk-progress-wrap" style="display: none; gap: 0.45rem;">
+            <span id="bulk-progress-text" style="font-size: 0.86rem; font-weight: 600;">Enviando...</span>
+            <div class="progress-track"><div id="bulk-progress-fill" class="progress-fill"></div></div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn--outline btn--sm" data-close-bulk>Cancelar</button>
+          <button id="btn-start-bulk" type="submit" class="btn btn--primary btn--sm">Enviar Fotos Agora</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Confirm Delete Modal -->
   <div id="delete-modal" class="admin-modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="admin-modal-dialog" style="max-width: 440px;">
       <div class="admin-modal-header">
-        <h2 style="font-size: 1.2rem; color: #991B1B;">Excluir Projeto?</h2>
-        <button type="button" class="lightbox-close" style="position: static;" data-close-delete aria-label="Fechar">&times;</button>
+        <h2 style="font-size: 1.2rem; color: #991B1B;">Confirmar Exclusão</h2>
+        <button type="button" class="lightbox-close" style="position: static; background: #F1F5F9; color: var(--ink); border-color: var(--border-strong);" data-close-delete aria-label="Fechar">&times;</button>
       </div>
       <div class="admin-modal-body">
         <p style="color: var(--ink-secondary); font-size: 0.94rem;">
-          Tem certeza que deseja excluir permanentemente o projeto <strong id="delete-item-title"></strong>? Esta ação remove o card do site na hora.
+          Tem certeza que deseja excluir permanentemente <strong id="delete-item-title"></strong>? Esta ação não pode ser desfeita.
         </p>
       </div>
       <div class="admin-modal-footer">

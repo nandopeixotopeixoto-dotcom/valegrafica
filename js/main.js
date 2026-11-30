@@ -6,13 +6,90 @@
 (function () {
   'use strict';
 
-  const WHATSAPP_NUMBER = '5531989126504';
+  let WHATSAPP_NUMBER = '5531989126504';
   const SUPABASE_URL = 'https://gyzedelstkkwczzddsas.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Bb0di-iRPxV916nTZC2rmw_GzjscpB_';
 
   function buildWhatsAppUrl(message) {
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
+
+  /* 0. Live Site Settings Sync from Supabase (public.site_config) */
+  (async function syncSiteConfig() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/site_config?id=eq.1&select=*`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      const cfg = Array.isArray(rows) ? rows[0] : null;
+      if (!cfg) return;
+
+      if (cfg.whatsapp_numero) {
+        const cleanDigits = cfg.whatsapp_numero.replace(/\D/g, '');
+        if (cleanDigits.length >= 10) {
+          WHATSAPP_NUMBER = cleanDigits;
+          document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
+            link.href = link.href.replace(/wa\.me\/\d+/, `wa.me/${cleanDigits}`);
+          });
+        }
+      }
+
+      if (cfg.whatsapp_formatado) {
+        document.querySelectorAll('.footer-contact-row').forEach((row) => {
+          if (row.textContent.includes('WhatsApp')) {
+            const span = row.querySelector('span');
+            if (span) span.innerHTML = `<strong>WhatsApp</strong><br>${escapeHtml(cfg.whatsapp_formatado)}`;
+          }
+        });
+      }
+
+      if (cfg.email_contato) {
+        document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+          a.href = `mailto:${cfg.email_contato}`;
+          const span = a.querySelector('span');
+          if (span) span.innerHTML = `<strong>E-mail</strong><br>${escapeHtml(cfg.email_contato)}`;
+        });
+      }
+
+      if (cfg.horario_atendimento) {
+        document.querySelectorAll('.footer-contact-row').forEach((row) => {
+          if (row.textContent.includes('Horário')) {
+            const span = row.querySelector('span');
+            if (span) span.innerHTML = `<strong>Horário</strong><br>${escapeHtml(cfg.horario_atendimento)}`;
+          }
+        });
+      }
+
+      // Sync Home hero text & stats if present
+      const heroTitle = document.querySelector('.hero-title');
+      const heroLead = document.querySelector('.hero-lead');
+      if (heroTitle && cfg.hero_titulo) {
+        heroTitle.textContent = cfg.hero_titulo;
+      }
+      if (heroLead && cfg.hero_subtitulo) {
+        heroLead.textContent = cfg.hero_subtitulo;
+      }
+
+      const proofStats = document.querySelectorAll('.hero-proof .proof-stat');
+      if (proofStats.length === 3) {
+        const statPairs = [
+          [cfg.stat_1_valor, cfg.stat_1_label],
+          [cfg.stat_2_valor, cfg.stat_2_label],
+          [cfg.stat_3_valor, cfg.stat_3_label],
+        ];
+        proofStats.forEach((el, idx) => {
+          const [val, lbl] = statPairs[idx];
+          const strong = el.querySelector('strong');
+          const span = el.querySelector('span');
+          if (strong && val) strong.textContent = val;
+          if (span && lbl) span.textContent = lbl;
+        });
+      }
+    } catch (e) {
+      // Keep built-in defaults silently
+    }
+  })();
 
   async function saveOrcamentoToSupabase(payload) {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/orcamentos`, {
