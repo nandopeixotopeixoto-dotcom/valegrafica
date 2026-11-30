@@ -304,12 +304,36 @@ ul, ol {
   gap: 1.5rem;
 }
 
-/* Brand Logo */
+/* Brand Logo + Hover Animation */
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.78rem;
   flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: 2px 4px;
+  transition: transform 280ms var(--ease-out);
+}
+
+.brand::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(120, 200, 0, 0.22) 60%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 620ms var(--ease-out);
 }
 
 .brand-logo-img {
@@ -317,10 +341,37 @@ ul, ol {
   width: auto;
   display: block;
   object-fit: contain;
+  transition: transform 320ms var(--ease-out), filter 320ms var(--ease-out);
+}
+
+.brand:hover .brand-logo-img {
+  transform: translateY(-1.5px) scale(1.045);
+  filter: drop-shadow(0 8px 16px rgba(84, 156, 0, 0.28));
+}
+
+.brand:hover::after {
+  left: 150%;
+}
+
+.brand:active .brand-logo-img {
+  transform: scale(0.99);
 }
 
 .site-footer .brand-logo-img {
   height: 56px;
+}
+
+.site-footer .brand:hover .brand-logo-img {
+  filter: drop-shadow(0 6px 18px rgba(120, 200, 0, 0.45)) brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand::after {
+    display: none;
+  }
+  .brand:hover .brand-logo-img {
+    transform: none;
+  }
 }
 
 @media (max-width: 600px) {
