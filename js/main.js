@@ -135,7 +135,129 @@
     });
   });
 
-  /* 5. Envelopamento de Veículos — Interactive Estimator + Supabase Save */
+  /* 5. Envelopamento de Veículos — Portfolio Filter & Lightbox Modal */
+  const portfolioFilters = document.querySelectorAll('[data-pf-filter]');
+  const portfolioItems = Array.from(document.querySelectorAll('[data-pf-item]'));
+  const portfolioCountEl = document.querySelector('[data-pf-count]');
+
+  if (portfolioItems.length > 0) {
+    const updateCount = (visibleCount) => {
+      if (portfolioCountEl) {
+        portfolioCountEl.textContent =
+          visibleCount === 1 ? '1 projeto exibido' : `${visibleCount} projetos exibidos`;
+      }
+    };
+
+    portfolioFilters.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.pfFilter;
+        portfolioFilters.forEach((t) => t.classList.toggle('is-active', t === tab));
+
+        let visible = 0;
+        portfolioItems.forEach((item) => {
+          const match = filter === 'todos' || item.dataset.pfCategory === filter;
+          item.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+        updateCount(visible);
+      });
+    });
+
+    // Lightbox modal
+    const lightbox = document.querySelector('[data-lightbox]');
+    if (lightbox) {
+      const lbImg = lightbox.querySelector('[data-lb-img]');
+      const lbCat = lightbox.querySelector('[data-lb-cat]');
+      const lbTitle = lightbox.querySelector('[data-lb-title]');
+      const lbDesc = lightbox.querySelector('[data-lb-desc]');
+      const lbVehicle = lightbox.querySelector('[data-lb-vehicle]');
+      const lbMaterial = lightbox.querySelector('[data-lb-material]');
+      const lbCity = lightbox.querySelector('[data-lb-city]');
+      const lbWa = lightbox.querySelector('[data-lb-wa]');
+      const btnClose = lightbox.querySelector('[data-lb-close]');
+      const btnPrev = lightbox.querySelector('[data-lb-prev]');
+      const btnNext = lightbox.querySelector('[data-lb-next]');
+
+      let currentIndex = 0;
+      const getVisibleItems = () => portfolioItems.filter((i) => !i.classList.contains('is-hidden'));
+
+      const renderLightbox = (item) => {
+        const img = item.querySelector('img');
+        const title = item.dataset.pfTitle || '';
+        const cat = item.dataset.pfCatLabel || '';
+        const desc = item.dataset.pfDesc || '';
+        const vehicle = item.dataset.pfVehicle || '';
+        const material = item.dataset.pfMaterial || '';
+        const city = item.dataset.pfCity || 'Ipatinga · Vale do Aço';
+
+        if (lbImg && img) {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+        }
+        if (lbCat) lbCat.textContent = cat;
+        if (lbTitle) lbTitle.textContent = title;
+        if (lbDesc) lbDesc.textContent = desc;
+        if (lbVehicle) lbVehicle.textContent = vehicle;
+        if (lbMaterial) lbMaterial.textContent = material;
+        if (lbCity) lbCity.textContent = city;
+        if (lbWa) {
+          const msg = `Olá, Valegráfica! Vi o projeto "${title}" (${vehicle}) no portfólio de envelopamento do site e gostaria de um orçamento parecido para o meu veículo.`;
+          lbWa.href = buildWhatsAppUrl(msg);
+        }
+      };
+
+      const openLightbox = (item) => {
+        const visible = getVisibleItems();
+        currentIndex = Math.max(0, visible.indexOf(item));
+        renderLightbox(item);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      const stepLightbox = (dir) => {
+        const visible = getVisibleItems();
+        if (visible.length === 0) return;
+        currentIndex = (currentIndex + dir + visible.length) % visible.length;
+        renderLightbox(visible[currentIndex]);
+      };
+
+      portfolioItems.forEach((item) => {
+        item.addEventListener('click', () => openLightbox(item));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(item);
+          }
+        });
+      });
+
+      if (btnClose) btnClose.addEventListener('click', closeLightbox);
+      if (btnPrev) btnPrev.addEventListener('click', () => stepLightbox(-1));
+      if (btnNext) btnNext.addEventListener('click', () => stepLightbox(1));
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+    }
+
+    updateCount(portfolioItems.length);
+  }
+
+  /* 5b. Legacy Envelopamento Estimator (if present) */
   const wrapTool = document.querySelector('[data-wrap-estimator]');
   if (wrapTool) {
     const state = {
