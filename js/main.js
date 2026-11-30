@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vale Gráfica — Interactive Scripts & Supabase Integration
+   Valegráfica — Interactive Scripts & Supabase Integration
    Navigation, Scroll Reveals, FAQ Accordions, Calculators & Lead Storage
    ========================================================================== */
 
@@ -214,7 +214,7 @@
       if (finishOut) finishOut.textContent = `${c.label} · ${f.label}`;
 
       if (waBtn) {
-        const msg = `Olá, Vale Gráfica! Fiz uma simulação no site para Envelopamento de Veículos em Ipatinga/Vale do Aço:\n• Veículo: ${v.label}\n• Cobertura: ${c.label}\n• Acabamento: ${f.label}\n• Estimativa exibida: ${rangeStr}\nGostaria de um orçamento exato.`;
+        const msg = `Olá, Valegráfica! Fiz uma simulação no site para Envelopamento de Veículos em Ipatinga/Vale do Aço:\n• Veículo: ${v.label}\n• Cobertura: ${c.label}\n• Acabamento: ${f.label}\n• Estimativa exibida: ${rangeStr}\nGostaria de um orçamento exato.`;
         waBtn.href = buildWhatsAppUrl(msg);
       }
     };
@@ -334,7 +334,7 @@
       if (finishOut) finishOut.textContent = finishLabel;
 
       if (waBtn) {
-        const msg = `Olá, Vale Gráfica! Calculei minha parede no site para Papel de Parede Personalizado no Vale do Aço:\n• Medidas: ${w.toFixed(2)}m (largura) x ${h.toFixed(2)}m (altura)\n• Área total: ${area.toFixed(2)} m²\n• Acabamento desejado: ${finishLabel}\nPodem enviar valores com instalação?`;
+        const msg = `Olá, Valegráfica! Calculei minha parede no site para Papel de Parede Personalizado no Vale do Aço:\n• Medidas: ${w.toFixed(2)}m (largura) x ${h.toFixed(2)}m (altura)\n• Área total: ${area.toFixed(2)} m²\n• Acabamento desejado: ${finishLabel}\nPodem enviar valores com instalação?`;
         waBtn.href = buildWhatsAppUrl(msg);
       }
     };
@@ -410,7 +410,7 @@
       const servico = (formData.get('servico') || 'Comunicação Visual').toString();
       const detalhes = (formData.get('detalhes') || '').toString().trim();
 
-      const msg = `Olá, Vale Gráfica! Meu nome é ${nome} (${cidade}).\nServiço de interesse: ${servico}\nWhatsApp/Tel: ${telefone}\nDetalhes: ${detalhes || 'Gostaria de solicitar um orçamento.'}`;
+      const msg = `Olá, Valegráfica! Meu nome é ${nome} (${cidade}).\nServiço de interesse: ${servico}\nWhatsApp/Tel: ${telefone}\nDetalhes: ${detalhes || 'Gostaria de solicitar um orçamento.'}`;
       const waUrl = buildWhatsAppUrl(msg);
 
       if (waDirectLink) {

@@ -4,27 +4,29 @@
    ========================================================================== */
 
 :root {
-  /* Palette — Editorial Industrial Print Atelier */
-  --bg-paper: #F6F4EF;
+  /* Palette — Valegráfica Official Brand (Deep Navy + Vibrant Green + Archival Paper) */
+  --bg-paper: #F7F8FA;
   --bg-surface: #FFFFFF;
-  --bg-warm: #EBE6DC;
-  --bg-dark: #0E1013;
-  --bg-dark-elevated: #171A1F;
-  --bg-dark-card: #1C2026;
+  --bg-warm: #EDF1F6;
+  --bg-dark: #07162C;
+  --bg-dark-elevated: #0C2140;
+  --bg-dark-card: #10294D;
 
   /* Ink */
-  --ink: #111316;
-  --ink-secondary: #434850;
-  --ink-muted: #6A7079;
-  --ink-on-dark: #F6F4EF;
-  --ink-on-dark-soft: #B4B9C2;
-  --ink-on-dark-muted: #7C838E;
+  --ink: #071A36;
+  --ink-secondary: #3B4C63;
+  --ink-muted: #62748B;
+  --ink-on-dark: #F6F8FB;
+  --ink-on-dark-soft: #B8C6DA;
+  --ink-on-dark-muted: #7F93B0;
 
-  /* Signature Accent — Industrial Vermilion */
-  --accent: #E8491D;
-  --accent-hover: #C93A12;
-  --accent-soft: rgba(232, 73, 29, 0.10);
-  --accent-border: rgba(232, 73, 29, 0.30);
+  /* Signature Brand Accents — Valegráfica Green & Navy */
+  --brand-navy: #002B64;
+  --accent: #549C00;
+  --accent-hover: #427C00;
+  --accent-bright: #78C800;
+  --accent-soft: rgba(120, 200, 0, 0.12);
+  --accent-border: rgba(120, 200, 0, 0.36);
 
   /* WhatsApp & Status */
   --wa-green: #16A34A;
