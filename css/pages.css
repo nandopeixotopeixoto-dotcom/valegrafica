@@ -1,0 +1,977 @@
+/* ==========================================================================
+   Vale Gráfica — Page-Specific Layouts & Interactive Modules
+   Home, Envelopamento, Papel de Parede, Logomarcas, Contato
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Home Hero & Editorial Grid
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(2.75rem, 5vw, 4.75rem) clamp(3.25rem, 5vw, 5rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.location-pill svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-lead {
+  margin-top: 1.4rem;
+  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  line-height: 1.68;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+}
+
+.hero-proof {
+  margin-top: 2.35rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.proof-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.proof-stat span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.hero-media {
+  aspect-ratio: 4 / 3.35;
+}
+
+/* Regional Ticker / Cities Bar */
+.region-bar {
+  border-block: 1px solid var(--border);
+  background: var(--bg-surface);
+  padding-block: 1.15rem;
+}
+
+.region-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.region-cities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.region-cities span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.region-cities span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* 3 Core Pillar Showcase Grid on Home */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.pillar-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.pillar-media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.pillar-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease-out);
+}
+
+.pillar-card:hover .pillar-media img {
+  transform: scale(1.05);
+}
+
+.pillar-num {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(14, 16, 19, 0.82);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.08em;
+}
+
+.pillar-body {
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pillar-body h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.pillar-body p {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.tag-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.pillar-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: color var(--transition-fast);
+}
+
+.pillar-card:hover .pillar-link {
+  color: var(--accent);
+}
+
+.pillar-link svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition-fast);
+}
+
+.pillar-card:hover .pillar-link svg {
+  transform: translateX(4px);
+}
+
+/* Additional Services Compact Grid */
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.extra-item {
+  background: var(--bg-dark-card);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
+}
+
+.extra-item h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.5rem;
+}
+
+.extra-item p {
+  font-size: 0.9rem;
+  color: var(--ink-on-dark-soft);
+}
+
+/* Process Steps Grid */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.process-step {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  position: relative;
+}
+
+.process-step h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.55rem;
+}
+
+.process-step p {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   2. Dedicated Service Page Hero (Subpages)
+   -------------------------------------------------------------------------- */
+.page-hero {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.page-hero-title {
+  font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-top: 0.9rem;
+}
+
+.page-hero-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.page-hero-lead {
+  margin-top: 1.25rem;
+  font-size: 1.08rem;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+}
+
+.page-hero-highlights {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}
+
+.highlight-bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.highlight-bullet svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Feature Grid (2x2 / 3-col) */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.features-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-card h3 {
+  font-size: 1.28rem;
+  margin-bottom: 0.55rem;
+}
+
+.feature-card p {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.feature-card .spec-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.feature-card .spec-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.feature-card .spec-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Split Editorial Showcase */
+.split-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.spec-box {
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.spec-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.spec-box span {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Interactive Calculators & Configurators
+   -------------------------------------------------------------------------- */
+.tool-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  box-shadow: var(--shadow-md);
+}
+
+.tool-controls {
+  padding: clamp(1.65rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tool-summary {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding: clamp(1.65rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.choice-btn {
+  padding: 0.82rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-paper);
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.choice-btn small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.choice-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.choice-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-size: 0.96rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-surface);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.summary-metric {
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 1.15rem;
+}
+
+.summary-metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-muted);
+}
+
+.summary-metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 0.3rem;
+}
+
+.summary-metric-sub {
+  font-size: 0.88rem;
+  color: var(--ink-on-dark-soft);
+  margin-top: 0.25rem;
+}
+
+.summary-details {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-on-dark-soft);
+}
+
+.summary-row strong {
+  color: #FFFFFF;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   4. Papel de Parede — Style Filter & Swatch Gallery
+   -------------------------------------------------------------------------- */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.filter-tab {
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all var(--transition-fast);
+}
+
+.filter-tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.wallpaper-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.wallpaper-card.is-hidden {
+  display: none;
+}
+
+.wallpaper-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.wallpaper-swatch {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.wallpaper-swatch-tag {
+  background: rgba(14, 16, 19, 0.78);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-xs);
+}
+
+/* Curated SVG/CSS Architectural Wallpaper Patterns */
+.swatch-botanico {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(74, 108, 86, 0.55) 0 38px, transparent 39px),
+    radial-gradient(circle at 75% 65%, rgba(196, 114, 78, 0.45) 0 54px, transparent 55px),
+    repeating-linear-gradient(45deg, rgba(17,19,22,0.03) 0 2px, transparent 2px 8px),
+    linear-gradient(135deg, #E8E4D8 0%, #D4DEC9 100%);
+}
+
+.swatch-geometrico {
+  background:
+    linear-gradient(120deg, transparent 48%, rgba(232, 73, 29, 0.25) 48% 52%, transparent 52%),
+    linear-gradient(30deg, #1E2329 12%, transparent 12.5%, transparent 87%, #1E2329 87.5%),
+    linear-gradient(150deg, #1E2329 12%, transparent 12.5%, transparent 87%, #1E2329 87.5%),
+    #EAE5DA;
+  background-size: 64px 64px, 44px 76px, 44px 76px, auto;
+}
+
+.swatch-cimento {
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.28), transparent 55%),
+    radial-gradient(ellipse at 78% 72%, rgba(0,0,0,0.22), transparent 50%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #9DA2A6 0%, #7B8187 55%, #656B71 100%);
+}
+
+.swatch-infantil {
+  background:
+    radial-gradient(circle at 22% 35%, #F2B56B 0 22px, transparent 23px),
+    radial-gradient(circle at 76% 30%, #8BB8A8 0 30px, transparent 31px),
+    radial-gradient(circle at 52% 78%, #E48F7B 0 26px, transparent 27px),
+    linear-gradient(180deg, #FBF6EC 0%, #F1E8D8 100%);
+}
+
+.swatch-corporativo {
+  background:
+    repeating-linear-gradient(90deg, rgba(246, 244, 239, 0.08) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(246, 244, 239, 0.08) 0 1px, transparent 1px 36px),
+    linear-gradient(135deg, #171B21 0%, #242B35 65%, #3C241E 100%);
+}
+
+.swatch-linho {
+  background:
+    repeating-linear-gradient(0deg, rgba(130, 114, 92, 0.08) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(130, 114, 92, 0.08) 0 1px, transparent 1px 5px),
+    linear-gradient(135deg, #EFE9DD 0%, #DFD4C1 100%);
+}
+
+.wallpaper-body {
+  padding: 1.35rem;
+}
+
+.wallpaper-body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.wallpaper-body p {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Logomarcas — Packages & Brand Showcase
+   -------------------------------------------------------------------------- */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.package-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.package-card--featured {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.package-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.package-card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.package-desc {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.4rem;
+}
+
+.package-card--featured .package-desc {
+  color: var(--ink-on-dark-soft);
+}
+
+.package-meta {
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+  margin-bottom: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.package-card--featured .package-meta {
+  border-color: var(--border-dark);
+  color: var(--ink-on-dark-soft);
+}
+
+.package-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+  font-size: 0.92rem;
+}
+
+.package-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.package-list svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.package-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Brand Cases Grid */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.brand-case {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.brand-case-stage {
+  height: 210px;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.brand-case-stage--steel { background: #14181E; color: #F6F4EF; }
+.brand-case-stage--coffee { background: #2D221B; color: #F4E9DC; }
+.brand-case-stage--clinic { background: #E9EFEA; color: #19382C; }
+.brand-case-stage--metal { background: #E8491D; color: #FFFFFF; }
+
+.brand-case-body {
+  padding: 1.5rem 1.75rem;
+}
+
+.brand-case-body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.brand-case-body p {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   6. Contact Page Grid
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.contact-form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3vw, 2.6rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-status {
+  display: none;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgba(22, 163, 74, 0.10);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  color: #14532D;
+  font-size: 0.92rem;
+}
+
+.form-status.is-visible {
+  display: block;
+}
+
+.info-stack {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.coverage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layouts
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .page-hero-grid,
+  .split-showcase,
+  .tool-panel,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid,
+  .packages-grid,
+  .wallpaper-grid,
+  .features-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .extras-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .pillars-grid,
+  .packages-grid,
+  .wallpaper-grid,
+  .features-grid,
+  .features-grid--3,
+  .extras-grid,
+  .process-grid,
+  .cases-grid,
+  .choice-grid,
+  .input-row,
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}

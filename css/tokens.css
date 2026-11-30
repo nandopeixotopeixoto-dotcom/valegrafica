@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Vale Gráfica — Design Tokens
+   Comunicação Visual · Ipatinga & Vale do Aço (MG)
+   ========================================================================== */
+
+:root {
+  /* Palette — Editorial Industrial Print Atelier */
+  --bg-paper: #F6F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-warm: #EBE6DC;
+  --bg-dark: #0E1013;
+  --bg-dark-elevated: #171A1F;
+  --bg-dark-card: #1C2026;
+
+  /* Ink */
+  --ink: #111316;
+  --ink-secondary: #434850;
+  --ink-muted: #6A7079;
+  --ink-on-dark: #F6F4EF;
+  --ink-on-dark-soft: #B4B9C2;
+  --ink-on-dark-muted: #7C838E;
+
+  /* Signature Accent — Industrial Vermilion */
+  --accent: #E8491D;
+  --accent-hover: #C93A12;
+  --accent-soft: rgba(232, 73, 29, 0.10);
+  --accent-border: rgba(232, 73, 29, 0.30);
+
+  /* WhatsApp & Status */
+  --wa-green: #16A34A;
+  --wa-green-hover: #15803D;
+
+  /* CMYK Registration Micro-Dots */
+  --cmyk-c: #00A4DF;
+  --cmyk-m: #E1007A;
+  --cmyk-y: #F5C400;
+  --cmyk-k: #111316;
+
+  /* Borders & Hairlines */
+  --border: rgba(17, 19, 22, 0.12);
+  --border-strong: rgba(17, 19, 22, 0.24);
+  --border-dark: rgba(246, 244, 239, 0.12);
+  --border-dark-strong: rgba(246, 244, 239, 0.24);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.5rem, 2.2vw, 2rem);
+  --text-3xl: clamp(2rem, 3.6vw, 3.1rem);
+  --text-hero: clamp(2.55rem, 5.4vw, 4.75rem);
+
+  /* Layout & Spacing */
+  --container-max: 1260px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --section-pad: clamp(4.25rem, 7vw, 7rem);
+  --header-height: 78px;
+
+  /* Radii & Shadows */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(17, 19, 22, 0.05);
+  --shadow-md: 0 14px 36px rgba(17, 19, 22, 0.08);
+  --shadow-lg: 0 24px 60px rgba(17, 19, 22, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
+}
