@@ -1336,3 +1336,35 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Vector / Editorial Portfolio Stages (for Wallpaper & Branding Showcases) */
+.portfolio-art-stage {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-art-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lightbox-stage-clone {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-stage-clone svg {
+  width: 100%;
+  height: 100%;
+  max-height: 78vh;
+  display: block;
+}

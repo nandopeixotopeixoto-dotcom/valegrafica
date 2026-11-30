@@ -163,13 +163,16 @@
       });
     });
 
-    // Lightbox modal
+    // Lightbox modal (supports both <img> photography and vector .portfolio-art-stage)
     const lightbox = document.querySelector('[data-lightbox]');
     if (lightbox) {
+      const lbMedia = lightbox.querySelector('.lightbox-media');
       const lbImg = lightbox.querySelector('[data-lb-img]');
       const lbCat = lightbox.querySelector('[data-lb-cat]');
       const lbTitle = lightbox.querySelector('[data-lb-title]');
       const lbDesc = lightbox.querySelector('[data-lb-desc]');
+      const lbLabel1 = lightbox.querySelector('[data-lb-label-1]');
+      const lbLabel2 = lightbox.querySelector('[data-lb-label-2]');
       const lbVehicle = lightbox.querySelector('[data-lb-vehicle]');
       const lbMaterial = lightbox.querySelector('[data-lb-material]');
       const lbCity = lightbox.querySelector('[data-lb-city]');
@@ -182,18 +185,33 @@
       const getVisibleItems = () => portfolioItems.filter((i) => !i.classList.contains('is-hidden'));
 
       const renderLightbox = (item) => {
-        const img = item.querySelector('img');
+        const img = item.querySelector('.portfolio-thumb img');
+        const artStage = item.querySelector('.portfolio-art-stage');
         const title = item.dataset.pfTitle || '';
         const cat = item.dataset.pfCatLabel || '';
         const desc = item.dataset.pfDesc || '';
         const vehicle = item.dataset.pfVehicle || '';
         const material = item.dataset.pfMaterial || '';
         const city = item.dataset.pfCity || 'Ipatinga · Vale do Aço';
+        const contextName = item.dataset.pfContext || 'envelopamento';
 
-        if (lbImg && img) {
+        const existingClone = lbMedia ? lbMedia.querySelector('.lightbox-stage-clone') : null;
+        if (existingClone) existingClone.remove();
+
+        if (img && lbImg) {
+          lbImg.style.display = 'block';
           lbImg.src = img.src;
           lbImg.alt = img.alt;
+        } else if (artStage && lbMedia) {
+          if (lbImg) lbImg.style.display = 'none';
+          const clone = document.createElement('div');
+          clone.className = 'lightbox-stage-clone';
+          clone.innerHTML = artStage.innerHTML;
+          lbMedia.insertBefore(clone, lbMedia.firstChild);
         }
+
+        if (lbLabel1 && item.dataset.pfLabel1) lbLabel1.textContent = item.dataset.pfLabel1;
+        if (lbLabel2 && item.dataset.pfLabel2) lbLabel2.textContent = item.dataset.pfLabel2;
         if (lbCat) lbCat.textContent = cat;
         if (lbTitle) lbTitle.textContent = title;
         if (lbDesc) lbDesc.textContent = desc;
@@ -201,7 +219,7 @@
         if (lbMaterial) lbMaterial.textContent = material;
         if (lbCity) lbCity.textContent = city;
         if (lbWa) {
-          const msg = `Olá, Valegráfica! Vi o projeto "${title}" (${vehicle}) no portfólio de envelopamento do site e gostaria de um orçamento parecido para o meu veículo.`;
+          const msg = `Olá, Valegráfica! Vi o projeto "${title}" (${vehicle}) no portfólio de ${contextName} do site e gostaria de um orçamento parecido.`;
           lbWa.href = buildWhatsAppUrl(msg);
         }
       };
