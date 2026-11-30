@@ -29,6 +29,19 @@
         { value: 'detalhes', label: 'Acabamento & Detalhes' },
       ],
     },
+    geladeiras: {
+      title: 'Envelopamento de Geladeiras',
+      sub: 'Gerencie fotos de geladeiras, frigobares, cervejeiras e freezers comerciais.',
+      publicUrl: 'envelopamento-geladeiras.html',
+      labelSubtitulo: 'Modelo (ex.: Geladeira Duplex 400L, Frigobar)',
+      labelMaterial: 'Película (ex.: Vinil Aço Inox Escovado, Preto Fosco)',
+      categories: [
+        { value: 'inox', label: 'Inox Escovado' },
+        { value: 'cores-solidas', label: 'Cores Sólidas & Fosco' },
+        { value: 'personalizadas', label: 'Personalizadas & Retrô' },
+        { value: 'comercial', label: 'Comercial & Cervejeiras' },
+      ],
+    },
     papel_de_parede: {
       title: 'Papel de Parede Sob Medida',
       sub: 'Gerencie fotos, ordem, destaque e categorias da página Papel de Parede.',
@@ -337,12 +350,14 @@
   function updateSidebarCounts() {
     const counts = {
       envelopamento: state.items.filter((i) => i.pagina === 'envelopamento').length,
+      geladeiras: state.items.filter((i) => i.pagina === 'geladeiras').length,
       papel_de_parede: state.items.filter((i) => i.pagina === 'papel_de_parede').length,
       logomarcas: state.items.filter((i) => i.pagina === 'logomarcas').length,
       novosLeads: state.leads.filter((l) => l.status === 'novo').length,
     };
 
     document.getElementById('count-envelopamento').textContent = counts.envelopamento;
+    document.getElementById('count-geladeiras').textContent = counts.geladeiras;
     document.getElementById('count-papel_de_parede').textContent = counts.papel_de_parede;
     document.getElementById('count-logomarcas').textContent = counts.logomarcas;
     document.getElementById('count-orcamentos').textContent = counts.novosLeads;
@@ -425,6 +440,7 @@
 
     const pages = [
       { key: 'envelopamento', label: 'Envelopamento de Veículos' },
+      { key: 'geladeiras', label: 'Envelopamento de Geladeiras' },
       { key: 'papel_de_parede', label: 'Papel de Parede Sob Medida' },
       { key: 'logomarcas', label: 'Criação de Logomarcas' },
     ];
@@ -1003,7 +1019,7 @@
       forcedPage ||
       (item
         ? item.pagina
-        : ['envelopamento', 'papel_de_parede', 'logomarcas'].includes(state.activeTab)
+        : ['envelopamento', 'geladeiras', 'papel_de_parede', 'logomarcas'].includes(state.activeTab)
           ? state.activeTab
           : 'envelopamento');
 
@@ -1204,7 +1220,7 @@
   function openBulkModal(pageKey = null) {
     const target =
       pageKey ||
-      (['envelopamento', 'papel_de_parede', 'logomarcas'].includes(state.activeTab)
+      (['envelopamento', 'geladeiras', 'papel_de_parede', 'logomarcas'].includes(state.activeTab)
         ? state.activeTab
         : 'envelopamento');
     bPagina.value = target;

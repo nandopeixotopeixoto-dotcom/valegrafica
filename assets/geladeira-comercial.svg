@@ -1,0 +1,18 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shopBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF3F8"/>
+      <stop offset="100%" stop-color="#D8E2ED"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#shopBg)"/>
+  <rect x="0" y="428" width="800" height="72" fill="#BCC8D6"/>
+  <rect x="260" y="38" width="280" height="404" rx="14" fill="#07162C" stroke="#1E3A63" stroke-width="3"/>
+  <rect x="276" y="54" width="248" height="62" rx="8" fill="#78C800"/>
+  <rect x="320" y="76" width="160" height="18" rx="4" fill="#07162C"/>
+  <rect x="282" y="132" width="236" height="252" rx="8" fill="#132D52" stroke="#365985" stroke-width="2"/>
+  <line x1="282" y1="196" x2="518" y2="196" stroke="#6488B5" stroke-width="3" opacity="0.6"/>
+  <line x1="282" y1="260" x2="518" y2="260" stroke="#6488B5" stroke-width="3" opacity="0.6"/>
+  <line x1="282" y1="324" x2="518" y2="324" stroke="#6488B5" stroke-width="3" opacity="0.6"/>
+  <rect x="276" y="398" width="248" height="28" rx="6" fill="#0D2242"/>
+</svg>
