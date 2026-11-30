@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Valegráfica Comunicação Visual</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Authentication View -->
+  <section id="auth-view" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img src="assets/logo-valegrafica.png" alt="Valegráfica">
+        <span class="eyebrow">Painel de Gestão de Portfólio</span>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-auth-mode="login">Entrar</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Primeiro Acesso</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="field-group">
+          <label class="field-label" for="auth-email">E-mail do Administrador</label>
+          <input class="form-input" id="auth-email" type="email" placeholder="nandopeixotopeixoto@gmail.com" value="nandopeixotopeixoto@gmail.com" required autocomplete="email">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="auth-password">Senha</label>
+          <input class="form-input" id="auth-password" type="password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="current-password">
+        </div>
+
+        <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+        <button id="auth-submit-btn" type="submit" class="btn btn--primary" style="width: 100%;">
+          Entrar no Painel
+        </button>
+      </form>
+
+      <div style="text-align: center; padding-top: 0.5rem; border-top: 1px solid var(--border);">
+        <a href="index.html" style="font-size: 0.85rem; color: var(--ink-muted);">← Voltar para o site da Valegráfica</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Application -->
+  <div id="app-view" class="admin-shell" style="display: none;">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo-valegrafica-dark.png" alt="Valegráfica">
+        <span class="sidebar-badge">Painel Online · Supabase</span>
+      </div>
+
+      <nav class="sidebar-group" aria-label="Páginas de Portfólio">
+        <span class="sidebar-group-title">Portfólio do Site</span>
+
+        <button type="button" class="sidebar-btn is-active" data-tab-btn="envelopamento">
+          <span class="sidebar-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            Envelopamento
+          </span>
+          <span id="count-envelopamento" class="sidebar-pill">0</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" data-tab-btn="papel_de_parede">
+          <span class="sidebar-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Papel de Parede
+          </span>
+          <span id="count-papel_de_parede" class="sidebar-pill">0</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" data-tab-btn="logomarcas">
+          <span class="sidebar-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            Logomarcas
+          </span>
+          <span id="count-logomarcas" class="sidebar-pill">0</span>
+        </button>
+      </nav>
+
+      <nav class="sidebar-group" aria-label="Comercial">
+        <span class="sidebar-group-title">Comercial</span>
+
+        <button type="button" class="sidebar-btn" data-tab-btn="orcamentos">
+          <span class="sidebar-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Orçamentos
+          </span>
+          <span id="count-orcamentos" class="sidebar-pill sidebar-pill--accent">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="sidebar-user" class="sidebar-user">—</span>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm" style="width: 100%;">
+          Abrir Site Online ↗
+        </a>
+        <button id="btn-logout" type="button" class="btn btn--sm" style="width: 100%; background: rgba(255,255,255,0.08); color: #F6F8FB;">
+          Sair do Painel
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-sidebar" type="button" class="mobile-sidebar-btn" aria-label="Abrir menu lateral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </button>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">Envelopamento de Veículos</h1>
+            <p id="topbar-sub" class="topbar-sub">Gerencie fotos, categorias e descrições em tempo real.</p>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a id="btn-view-live" href="envelopamento.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+            Ver Página ↗
+          </a>
+          <button id="btn-add-project" type="button" class="btn btn--primary btn--sm">
+            + Adicionar Projeto
+          </button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- KPI Cards -->
+        <section class="kpi-grid" aria-label="Resumo">
+          <div class="kpi-card">
+            <span class="kpi-label">Projetos na Página</span>
+            <strong id="kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Visíveis no Site</span>
+            <strong id="kpi-active" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Em Destaque ★</span>
+            <strong id="kpi-featured" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Orçamentos Novos</span>
+            <strong id="kpi-leads" class="kpi-value">0</strong>
+          </div>
+        </section>
+
+        <!-- Portfolio Management View -->
+        <section id="portfolio-section" style="display: grid; gap: 1.25rem;">
+          <div class="admin-toolbar">
+            <input id="admin-search" type="search" class="form-input admin-search" placeholder="Buscar por título, veículo, ambiente ou cidade...">
+            <select id="admin-cat-filter" class="form-select" style="width: auto; min-width: 210px;">
+              <option value="todos">Todas as categorias</option>
+            </select>
+          </div>
+
+          <div id="admin-cards-grid" class="admin-cards-grid"></div>
+        </section>
+
+        <!-- Leads Management View -->
+        <section id="leads-section" style="display: none; gap: 1rem;">
+          <div id="leads-list" class="leads-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Project Modal -->
+  <div id="editor-modal" class="admin-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="admin-modal-dialog">
+      <div class="admin-modal-header">
+        <h2 id="editor-modal-title" style="font-size: 1.35rem;">Adicionar Novo Projeto</h2>
+        <button type="button" class="lightbox-close" style="position: static;" data-close-editor aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="editor-form" style="display: contents;">
+        <div class="admin-modal-body">
+          <!-- Photo Upload Zone -->
+          <div class="field-group">
+            <span class="field-label">Foto do Projeto</span>
+            <div id="upload-zone" class="upload-zone">
+              <div id="upload-preview" class="upload-preview">
+                <span>Nenhuma foto selecionada</span>
+              </div>
+              <div class="upload-controls">
+                <label for="f-file" class="btn btn--dark btn--sm" style="align-self: flex-start; cursor: pointer;">
+                  Escolher Foto do Computador / Celular
+                </label>
+                <input id="f-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" style="display: none;">
+                <p id="upload-status" style="font-size: 0.82rem; color: var(--ink-muted);">
+                  Arraste uma foto aqui ou clique no botão acima. Formatos JPG, PNG ou WebP.
+                </p>
+                <input id="f-imagem-url" type="text" class="form-input" style="padding: 0.55rem 0.8rem; font-size: 0.84rem;" placeholder="URL ou caminho da imagem (preenchido automaticamente no upload)">
+              </div>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="f-pagina">Página do Site</label>
+              <select id="f-pagina" class="form-select" required>
+                <option value="envelopamento">Envelopamento de Veículos</option>
+                <option value="papel_de_parede">Papel de Parede</option>
+                <option value="logomarcas">Criação de Logomarcas</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-categoria">Categoria (Filtro)</label>
+              <select id="f-categoria" class="form-select" required></select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="f-titulo">Título do Projeto *</label>
+            <input id="f-titulo" type="text" class="form-input" placeholder="Ex.: Envelopamento Completo Fiat Fiorino — Frota Comercial" required minlength="2" maxlength="180">
+          </div>
+
+          <div class="input-row">
+            <div class="field-group">
+              <label id="label-subtitulo" class="field-label" for="f-subtitulo">Veículo / Ambiente / Segmento</label>
+              <input id="f-subtitulo" type="text" class="form-input" placeholder="Ex.: Picape Cabine Dupla" maxlength="160">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-cidade">Cidade</label>
+              <input id="f-cidade" type="text" class="form-input" list="cidades-vale" value="Ipatinga · MG" maxlength="100">
+              <datalist id="cidades-vale">
+                <option value="Ipatinga · MG"></option>
+                <option value="Coronel Fabriciano · MG"></option>
+                <option value="Timóteo · MG"></option>
+                <option value="Santana do Paraíso · MG"></option>
+                <option value="Vale do Aço · MG"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label id="label-material" class="field-label" for="f-material">Material / Especificação Técnica</label>
+            <input id="f-material" type="text" class="form-input" placeholder="Ex.: Vinil Cast Impresso 1440 DPI + Laminação UV" maxlength="220">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="f-descricao">Descrição Completa do Projeto</label>
+            <textarea id="f-descricao" class="form-textarea" style="min-height: 96px;" placeholder="Descreva os detalhes do trabalho, acabamento, cores e diferenciais..." maxlength="2000"></textarea>
+          </div>
+
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="f-tags">Tags / Selos (separados por vírgula)</label>
+              <input id="f-tags" type="text" class="form-input" placeholder="Ex.: Vinil Cast, Laminação UV, Frota">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-ordem">Ordem de Exibição (menor aparece primeiro)</label>
+              <input id="f-ordem" type="number" class="form-input" min="1" max="9999" value="1">
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="toggle-check">
+              <input id="f-destaque" type="checkbox">
+              Projeto em Destaque (card grande no topo)
+            </label>
+            <label class="toggle-check">
+              <input id="f-ativo" type="checkbox" checked>
+              Visível no site público
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn--outline btn--sm" data-close-editor>Cancelar</button>
+          <button id="btn-save-project" type="submit" class="btn btn--primary btn--sm">Salvar Projeto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="delete-modal" class="admin-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-modal-dialog" style="max-width: 440px;">
+      <div class="admin-modal-header">
+        <h2 style="font-size: 1.2rem; color: #991B1B;">Excluir Projeto?</h2>
+        <button type="button" class="lightbox-close" style="position: static;" data-close-delete aria-label="Fechar">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <p style="color: var(--ink-secondary); font-size: 0.94rem;">
+          Tem certeza que deseja excluir permanentemente o projeto <strong id="delete-item-title"></strong>? Esta ação remove o card do site na hora.
+        </p>
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn--outline btn--sm" data-close-delete>Cancelar</button>
+        <button id="btn-confirm-delete" type="button" class="btn btn--sm" style="background: #DC2626; color: #FFFFFF;">Sim, Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Pinned Supabase JS v2 Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -135,12 +135,71 @@
     });
   });
 
-  /* 5. Envelopamento de Veículos — Portfolio Filter & Lightbox Modal */
+  /* 5. Dynamic Supabase Portfolio Loader + Filter + Lightbox Modal */
+  const portfolioGrid = document.querySelector('[data-portfolio-page]');
   const portfolioFilters = document.querySelectorAll('[data-pf-filter]');
-  const portfolioItems = Array.from(document.querySelectorAll('[data-pf-item]'));
   const portfolioCountEl = document.querySelector('[data-pf-count]');
 
-  if (portfolioItems.length > 0) {
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderPortfolioCardHtml(item, pageMeta) {
+    const tags = Array.isArray(item.tags) ? item.tags.slice(0, 5) : [];
+    const tagsHtml = tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('');
+    const featuredClass = item.destaque ? ' portfolio-item--featured' : '';
+    const catLabel = item.categoria_label || item.categoria || 'Projeto';
+    const fullCatLabel = item.destaque ? `${catLabel} · Destaque` : catLabel;
+
+    return `
+      <article
+        class="portfolio-item${featuredClass} reveal is-visible"
+        tabindex="0"
+        role="button"
+        data-pf-item
+        data-pf-context="${escapeHtml(pageMeta.context)}"
+        data-pf-label-1="${escapeHtml(pageMeta.label1)}"
+        data-pf-label-2="${escapeHtml(pageMeta.label2)}"
+        data-pf-category="${escapeHtml(item.categoria)}"
+        data-pf-cat-label="${escapeHtml(fullCatLabel)}"
+        data-pf-title="${escapeHtml(item.titulo)}"
+        data-pf-vehicle="${escapeHtml(item.subtitulo || '')}"
+        data-pf-material="${escapeHtml(item.material || '')}"
+        data-pf-city="${escapeHtml(item.cidade || 'Ipatinga · MG')}"
+        data-pf-desc="${escapeHtml(item.descricao || '')}"
+      >
+        <div class="portfolio-thumb">
+          <img src="${escapeHtml(item.imagem_url)}" alt="${escapeHtml(item.titulo)}" loading="lazy">
+          <span class="portfolio-cat-badge">${escapeHtml(catLabel)}</span>
+          <div class="portfolio-thumb-overlay">
+            <span class="portfolio-zoom-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              Ampliar projeto
+            </span>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div class="portfolio-meta-top">
+            <span>${escapeHtml(item.subtitulo || catLabel)}</span>
+            <span>${escapeHtml(item.cidade || 'Ipatinga · MG')}</span>
+          </div>
+          <h3>${escapeHtml(item.titulo)}</h3>
+          <p>${escapeHtml(item.descricao || '')}</p>
+          ${tagsHtml ? `<div class="portfolio-specs">${tagsHtml}</div>` : ''}
+        </div>
+      </article>
+    `;
+  }
+
+  function initPortfolioInteractions() {
+    const getItems = () => Array.from(document.querySelectorAll('[data-pf-item]'));
+    if (getItems().length === 0) return;
+
     const updateCount = (visibleCount) => {
       if (portfolioCountEl) {
         portfolioCountEl.textContent =
@@ -148,22 +207,25 @@
       }
     };
 
+    const applyFilter = (filter) => {
+      let visible = 0;
+      getItems().forEach((item) => {
+        const match = filter === 'todos' || item.dataset.pfCategory === filter;
+        item.classList.toggle('is-hidden', !match);
+        if (match) visible++;
+      });
+      updateCount(visible);
+    };
+
     portfolioFilters.forEach((tab) => {
       tab.addEventListener('click', () => {
         const filter = tab.dataset.pfFilter;
         portfolioFilters.forEach((t) => t.classList.toggle('is-active', t === tab));
-
-        let visible = 0;
-        portfolioItems.forEach((item) => {
-          const match = filter === 'todos' || item.dataset.pfCategory === filter;
-          item.classList.toggle('is-hidden', !match);
-          if (match) visible++;
-        });
-        updateCount(visible);
+        applyFilter(filter);
       });
     });
 
-    // Lightbox modal (supports both <img> photography and vector .portfolio-art-stage)
+    // Lightbox modal (event delegation so dynamic Supabase reloads work automatically)
     const lightbox = document.querySelector('[data-lightbox]');
     if (lightbox) {
       const lbMedia = lightbox.querySelector('.lightbox-media');
@@ -182,7 +244,7 @@
       const btnNext = lightbox.querySelector('[data-lb-next]');
 
       let currentIndex = 0;
-      const getVisibleItems = () => portfolioItems.filter((i) => !i.classList.contains('is-hidden'));
+      const getVisibleItems = () => getItems().filter((i) => !i.classList.contains('is-hidden'));
 
       const renderLightbox = (item) => {
         const img = item.querySelector('.portfolio-thumb img');
@@ -246,15 +308,19 @@
         renderLightbox(visible[currentIndex]);
       };
 
-      portfolioItems.forEach((item) => {
-        item.addEventListener('click', () => openLightbox(item));
-        item.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
+      if (portfolioGrid) {
+        portfolioGrid.addEventListener('click', (e) => {
+          const item = e.target.closest('[data-pf-item]');
+          if (item) openLightbox(item);
+        });
+        portfolioGrid.addEventListener('keydown', (e) => {
+          const item = e.target.closest('[data-pf-item]');
+          if (item && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault();
             openLightbox(item);
           }
         });
-      });
+      }
 
       if (btnClose) btnClose.addEventListener('click', closeLightbox);
       if (btnPrev) btnPrev.addEventListener('click', () => stepLightbox(-1));
@@ -272,8 +338,47 @@
       });
     }
 
-    updateCount(portfolioItems.length);
+    updateCount(getItems().length);
+
+    // Fetch live portfolio rows from Supabase (replaces static fallback seamlessly)
+    if (portfolioGrid) {
+      const pageKey = portfolioGrid.dataset.portfolioPage;
+      const pageMeta = {
+        context: portfolioGrid.dataset.pfContext || 'comunicação visual',
+        label1: portfolioGrid.dataset.pfLabel1 || 'Projeto',
+        label2: portfolioGrid.dataset.pfLabel2 || 'Especificação',
+      };
+
+      fetch(
+        `${SUPABASE_URL}/rest/v1/portfolio_itens?pagina=eq.${encodeURIComponent(
+          pageKey
+        )}&ativo=eq.true&order=destaque.desc,ordem.asc,created_at.desc`,
+        {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+          },
+        }
+      )
+        .then((res) => (res.ok ? res.json() : null))
+        .then((rows) => {
+          if (!Array.isArray(rows)) return;
+          if (rows.length === 0) {
+            portfolioGrid.innerHTML =
+              '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.5rem; color: var(--ink-muted);">Em breve novos projetos serão adicionados a esta galeria.</div>';
+            updateCount(0);
+            return;
+          }
+          portfolioGrid.innerHTML = rows.map((row) => renderPortfolioCardHtml(row, pageMeta)).join('');
+          const activeTab = document.querySelector('[data-pf-filter].is-active');
+          applyFilter(activeTab ? activeTab.dataset.pfFilter : 'todos');
+        })
+        .catch((err) => {
+          console.warn('Usando portfólio estático local:', err);
+        });
+    }
   }
+
+  initPortfolioInteractions();
 
   /* 5b. Legacy Envelopamento Estimator (if present) */
   const wrapTool = document.querySelector('[data-wrap-estimator]');

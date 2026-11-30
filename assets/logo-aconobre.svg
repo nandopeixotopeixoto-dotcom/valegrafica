@@ -1,0 +1,14 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#0B192E"/>
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <circle cx="400" cy="250" r="170" fill="none"/>
+  </g>
+  <g transform="translate(155, 185) scale(1.75)">
+    <polygon points="28,12 52,58 40,58 28,34 16,58 4,58" fill="#78C800"/>
+    <polygon points="36,12 60,58 48,58 30,22" fill="#F6F8FB"/>
+    <text x="74" y="38" fill="#F6F8FB" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.5">AÇONOBRE</text>
+    <text x="75" y="54" fill="#9AAEC8" font-family="monospace" font-size="9.5" letter-spacing="2.4">ENGENHARIA INDUSTRIAL</text>
+  </g>
+</svg>

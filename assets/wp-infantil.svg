@@ -1,0 +1,20 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyKids" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="100%" stop-color="#EFE6D5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#skyKids)"/>
+  <circle cx="620" cy="115" r="54" fill="#F2C67B" opacity="0.82"/>
+  <ellipse cx="190" cy="110" rx="68" ry="22" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="235" cy="118" rx="46" ry="18" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="470" cy="88" rx="52" ry="16" fill="#FFFFFF" opacity="0.8"/>
+  <path d="M-20 430 L170 215 L360 430 Z" fill="#9BBAA7"/>
+  <path d="M180 440 L425 185 L670 440 Z" fill="#6F9480"/>
+  <path d="M460 440 L670 230 L840 440 Z" fill="#C98A6B" opacity="0.88"/>
+  <path d="M170 215 L212 263 L188 256 L170 272 L152 256 L128 263 Z" fill="#FAF7F1"/>
+  <path d="M425 185 L475 238 L448 228 L425 247 L402 228 L375 238 Z" fill="#FAF7F1"/>
+  <rect y="420" width="800" height="80" fill="#E6DAC4"/>
+  <rect x="0" y="418" width="800" height="4" fill="#D4C4A8"/>
+</svg>

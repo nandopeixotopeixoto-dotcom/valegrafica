@@ -1,0 +1,16 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#002B64"/>
+      <stop offset="100%" stop-color="#07162C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#vfBg)"/>
+  <polygon points="560,0 800,0 800,500 430,500" fill="#78C800" opacity="0.14"/>
+  <g transform="translate(155, 185) scale(1.8)">
+    <path d="M10 22H44L56 37L44 52H10L22 37L10 22Z" fill="#78C800"/>
+    <path d="M30 22H44L56 37L44 52H30L42 37L30 22Z" fill="#FFFFFF"/>
+    <text x="68" y="39" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.4">VALE FORTE</text>
+    <text x="69" y="54" fill="#B8C6DA" font-family="monospace" font-size="9" letter-spacing="2.2">TRANSPORTES &amp; FROTAS</text>
+  </g>
+</svg>
