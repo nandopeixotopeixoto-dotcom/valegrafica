@@ -831,29 +831,25 @@ a.footer-contact-row:hover {
 .footer-admin-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(246, 248, 251, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: #C7D4E6;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(184, 198, 218, 0.35);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .footer-admin-link:hover {
-  border-color: var(--accent-bright);
-  background: rgba(120, 200, 0, 0.12);
-  color: #FFFFFF;
+  border-color: rgba(246, 248, 251, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(246, 248, 251, 0.85);
 }
 
 .footer-admin-link svg {
-  width: 13px;
-  height: 13px;
-  color: var(--accent-bright);
+  width: 14px;
+  height: 14px;
 }
 
 .site-footer .brand-name {
