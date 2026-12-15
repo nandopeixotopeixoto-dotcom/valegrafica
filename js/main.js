@@ -407,7 +407,8 @@
     updateCount(getItems().length);
 
     // Fetch live portfolio rows from Supabase (replaces static fallback seamlessly)
-    if (portfolioGrid) {
+    // Páginas com data-pf-static="true" mantêm a galeria estática do HTML.
+    if (portfolioGrid && portfolioGrid.dataset.pfStatic !== 'true') {
       const pageKey = portfolioGrid.dataset.portfolioPage;
       const pageMeta = {
         context: portfolioGrid.dataset.pfContext || 'comunicação visual',
