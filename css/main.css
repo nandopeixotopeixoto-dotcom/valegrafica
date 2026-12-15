@@ -376,7 +376,11 @@ ul, ol {
 
 @media (max-width: 600px) {
   .brand-logo-img {
-    height: 40px;
+    height: 46px;
+    max-width: 62vw;
+  }
+  .site-footer .brand-logo-img {
+    height: 48px;
   }
 }
 
