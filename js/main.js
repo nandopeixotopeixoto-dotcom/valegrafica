@@ -782,4 +782,29 @@
       }
     });
   }
+
+  /* Antes e Depois: slider de comparação (fallback lado a lado sem JS) */
+  document.querySelectorAll('[data-before-after]').forEach((box) => {
+    const range = box.querySelector('[data-before-after-range]');
+    const media = box.querySelector('.before-after-media');
+    if (!range || !media) return;
+    box.classList.add('is-slider');
+    const setPos = (v) => {
+      const pos = Math.min(100, Math.max(0, Number(v) || 0));
+      box.style.setProperty('--ba-pos', pos + '%');
+      range.value = String(pos);
+    };
+    setPos(range.value || 50);
+    range.addEventListener('input', () => setPos(range.value));
+    let dragging = false;
+    const fromEvent = (e) => {
+      const r = media.getBoundingClientRect();
+      if (!r.width) return;
+      setPos(((e.clientX - r.left) / r.width) * 100);
+    };
+    media.addEventListener('pointerdown', (e) => { dragging = true; media.setPointerCapture(e.pointerId); fromEvent(e); });
+    media.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    media.addEventListener('pointerup', () => { dragging = false; });
+    media.addEventListener('pointercancel', () => { dragging = false; });
+  });
 })();
