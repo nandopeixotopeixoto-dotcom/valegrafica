@@ -98,78 +98,179 @@
       </div>
     </section>
 
-    <!-- Main Portfolio Gallery (Synced live with Supabase) -->
+    <!-- Main Portfolio Gallery (fotos reais de trabalhos, galeria estática) -->
     <section class="section" id="galeria">
       <div class="container">
         <div class="portfolio-toolbar">
           <div class="filter-tabs" role="tablist" aria-label="Filtrar projetos de geladeiras">
             <button type="button" class="filter-tab is-active" data-pf-filter="todos">Todos os Projetos</button>
-            <button type="button" class="filter-tab" data-pf-filter="inox">Inox Escovado</button>
-            <button type="button" class="filter-tab" data-pf-filter="cores-solidas">Cores Sólidas &amp; Fosco</button>
-            <button type="button" class="filter-tab" data-pf-filter="personalizadas">Personalizadas &amp; Retrô</button>
-            <button type="button" class="filter-tab" data-pf-filter="comercial">Comercial &amp; Cervejeiras</button>
+            <button type="button" class="filter-tab" data-pf-filter="comercial">Comercial &amp; Freezers</button>
+            <button type="button" class="filter-tab" data-pf-filter="personalizadas">Personalizadas</button>
+            <button type="button" class="filter-tab" data-pf-filter="solida">Residenciais Cor Sólida</button>
           </div>
-          <span class="portfolio-count" data-pf-count>5 projetos exibidos</span>
+          <span class="portfolio-count" data-pf-count>23 projetos exibidos</span>
         </div>
 
-        <div class="portfolio-grid" data-portfolio-page="geladeiras" data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película">
-          <article class="portfolio-item portfolio-item--featured reveal" tabindex="0" role="button" data-pf-item data-pf-category="inox" data-pf-title="Geladeira Duplex — Aço Inox Escovado Premium">
+        <div class="portfolio-grid portfolio-grid--geladeiras" data-portfolio-page="geladeiras" data-pf-static="true" data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película">
+          <article class="portfolio-item portfolio-item--featured reveal" tabindex="0" role="button" aria-label="Ampliar Freezer Rede Nevasca — Sorvetes e Açaí" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Freezer Rede Nevasca — Sorvetes e Açaí" data-pf-vehicle="Freezer horizontal com tampa de vidro" data-pf-material="Adesivagem impressa com identidade da marca" data-pf-city="Vale do Aço · MG" data-pf-desc="Freezer de sorvetes e açaí da Rede Nevasca adesivado pela Valegráfica: arte roxa com bolas de sorvete, copos de açaí e a logomarca em destaque na frente do equipamento.">
             <div class="portfolio-thumb">
-              <img src="assets/geladeira-inox.svg" alt="Geladeira duplex envelopada em aço inox escovado">
-              <div class="portfolio-thumb-overlay">
-                <span class="portfolio-zoom-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                  Ampliar
-                </span>
-              </div>
+              <img src="assets/geladeiras/freezer-rede-nevasca.svg" alt="Freezer Rede Nevasca — Sorvetes e Açaí — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
             </div>
           </article>
-
-          <article class="portfolio-item reveal" tabindex="0" role="button" data-pf-item data-pf-category="cores-solidas" data-pf-title="Geladeira Preto Fosco — Cozinha Contemporânea">
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Cantinho da Resenha" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="personalizadas" data-pf-cat-label="Personalizadas" data-pf-title="Geladeira Cantinho da Resenha" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento impresso personalizado" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex envelopada com arte personalizada do Cantinho da Resenha: fundo preto, fumaça verde e garrafas de cerveja gelada cobrindo frente e lateral.">
             <div class="portfolio-thumb">
-              <img src="assets/geladeira-preto-fosco.svg" alt="Geladeira envelopada em preto fosco acetinado">
-              <div class="portfolio-thumb-overlay">
-                <span class="portfolio-zoom-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                  Ampliar
-                </span>
-              </div>
+              <img src="assets/geladeiras/geladeira-cantinho-da-resenha.svg" alt="Geladeira Cantinho da Resenha — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Personalizadas</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
             </div>
           </article>
-
-          <article class="portfolio-item reveal" tabindex="0" role="button" data-pf-item data-pf-category="personalizadas" data-pf-title="Frigobar & Cervejeira — Arte Personalizada">
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Expositor Jana Congelados Gourmet" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Expositor Jana Congelados Gourmet" data-pf-vehicle="Freezer expositor vertical com porta de vidro" data-pf-material="Adesivagem impressa com identidade da marca" data-pf-city="Vale do Aço · MG" data-pf-desc="Expositor vertical da Jana Congelados Gourmet envelopado pela Valegráfica, com a marca e a chef em destaque no topo e nas laterais do equipamento.">
             <div class="portfolio-thumb">
-              <img src="assets/geladeira-gourmet.svg" alt="Frigobar e cervejeira com envelopamento personalizado">
-              <div class="portfolio-thumb-overlay">
-                <span class="portfolio-zoom-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                  Ampliar
-                </span>
-              </div>
+              <img src="assets/geladeiras/expositor-jana-congelados-frente.svg" alt="Expositor Jana Congelados Gourmet — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
             </div>
           </article>
-
-          <article class="portfolio-item reveal" tabindex="0" role="button" data-pf-item data-pf-category="comercial" data-pf-title="Expositor & Freezer Comercial com Identidade da Marca">
+          <article class="portfolio-item reveal" tabindex="0" role="button" aria-label="Ampliar Freezer Meu Prediletto — Sorvetes" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Freezer Meu Prediletto — Sorvetes" data-pf-vehicle="Freezer horizontal" data-pf-material="Adesivagem impressa com identidade da marca" data-pf-city="Vale do Aço · MG" data-pf-desc="Freezer de sorvetes Meu Prediletto adesivado pela Valegráfica: arte azul com a logomarca em destaque e bolas de sorvete na parte inferior da frente do equipamento.">
             <div class="portfolio-thumb">
-              <img src="assets/geladeira-comercial.svg" alt="Freezer expositor comercial envelopado">
-              <div class="portfolio-thumb-overlay">
-                <span class="portfolio-zoom-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                  Ampliar
-                </span>
-              </div>
+              <img src="assets/geladeiras/freezer-meu-prediletto.svg" alt="Freezer Meu Prediletto — Sorvetes — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
             </div>
           </article>
-
-          <article class="portfolio-item reveal" tabindex="0" role="button" data-pf-item data-pf-category="cores-solidas" data-pf-title="Renovação Branco Alto Brilho — Aspecto de Nova">
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Jana Congelados Gourmet — Lateral com Cardápio" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Jana Congelados Gourmet — Lateral com Cardápio" data-pf-vehicle="Freezer expositor vertical" data-pf-material="Adesivagem impressa com identidade da marca" data-pf-city="Vale do Aço · MG" data-pf-desc="Lateral do expositor da Jana Congelados Gourmet com o cardápio impresso no envelopamento, mostrando os pratos e o contato da marca no ponto de venda.">
             <div class="portfolio-thumb">
-              <img src="assets/geladeira-branca.svg" alt="Geladeira renovada em vinil branco alto brilho">
-              <div class="portfolio-thumb-overlay">
-                <span class="portfolio-zoom-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-                  Ampliar
-                </span>
-              </div>
+              <img src="assets/geladeiras/expositor-jana-congelados-lateral.svg" alt="Jana Congelados Gourmet — Lateral com Cardápio — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Família e Amigos" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="personalizadas" data-pf-cat-label="Personalizadas" data-pf-title="Geladeira Família e Amigos" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento preto com lettering personalizado" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex preta com frase personalizada em lettering branco sobre família, amigos e os melhores momentos da vida.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-familia-e-amigos-frente.svg" alt="Geladeira Família e Amigos — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Personalizadas</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item reveal" tabindex="0" role="button" aria-label="Ampliar Freezer de Congelados" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Freezer de Congelados" data-pf-vehicle="Freezer expositor comercial" data-pf-material="Adesivagem impressa para o ponto de venda" data-pf-city="Vale do Aço · MG" data-pf-desc="Freezer expositor de congelados adesivado pela Valegráfica: arte clara com pizza, lasanha, nuggets e fritas sinalizando a seção de congelados do comércio.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/freezer-congelados.svg" alt="Freezer de Congelados — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Atlético Mineiro" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="personalizadas" data-pf-cat-label="Personalizadas" data-pf-title="Geladeira Atlético Mineiro" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento impresso personalizado" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira envelopada com o escudo do Atlético Mineiro na frente e a hashtag do Galo na lateral, arte personalizada para torcedor.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-atletico-mineiro.svg" alt="Geladeira Atlético Mineiro — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Personalizadas</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item reveal" tabindex="0" role="button" aria-label="Ampliar Freezer Meu Prediletto — Frente e Lateral" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Freezer Meu Prediletto — Frente e Lateral" data-pf-vehicle="Freezer horizontal" data-pf-material="Adesivagem impressa com identidade da marca" data-pf-city="Vale do Aço · MG" data-pf-desc="Freezer horizontal Meu Prediletto com a arte de sorvetes aplicada na frente e na lateral, cobrindo todo o equipamento.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/freezer-meu-prediletto-lateral.svg" alt="Freezer Meu Prediletto — Frente e Lateral — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira com Foto do Casal" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="personalizadas" data-pf-cat-label="Personalizadas" data-pf-title="Geladeira com Foto do Casal" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento impresso com foto personalizada" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex com foto do casal impressa na frente e laterais em preto fosco: envelopamento personalizado que vira peça de decoração da cozinha.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-foto-casal.svg" alt="Geladeira com Foto do Casal — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Personalizadas</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item reveal" tabindex="0" role="button" aria-label="Ampliar Freezer Horizontal Preto Fosco" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="comercial" data-pf-cat-label="Comercial &amp; Freezers" data-pf-title="Freezer Horizontal Preto Fosco" data-pf-vehicle="Freezer horizontal duas tampas" data-pf-material="Envelopamento em preto fosco" data-pf-city="Vale do Aço · MG" data-pf-desc="Freezer horizontal renovado com envelopamento preto fosco, visual de equipamento novo sem trocar o freezer.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/freezer-horizontal-preto-fosco.svg" alt="Freezer Horizontal Preto Fosco — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Comercial &amp; Freezers</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Família e Amigos — Ângulo" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="personalizadas" data-pf-cat-label="Personalizadas" data-pf-title="Geladeira Família e Amigos — Ângulo" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento preto com lettering personalizado" data-pf-city="Vale do Aço · MG" data-pf-desc="Outro ângulo da geladeira preta com lettering personalizado, mostrando o acabamento nas laterais e nas dobras.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-familia-e-amigos-lateral.svg" alt="Geladeira Família e Amigos — Ângulo — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Personalizadas</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Grafite Duplex" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Grafite Duplex" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento grafite" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex renovada em grafite, com visual de inox e acabamento limpo nos puxadores e no painel.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-grafite-duplex.svg" alt="Geladeira Grafite Duplex — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Retrô Azul" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Retrô Azul" data-pf-vehicle="Geladeira retrô uma porta" data-pf-material="Envelopamento azul" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira retrô de uma porta envelopada em azul vivo, recuperando o charme do modelo antigo com cor nova.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-retro-azul.svg" alt="Geladeira Retrô Azul — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Prata Duplex" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Prata Duplex" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento prata" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex envelopada em prata, frente e lateral com acabamento uniforme de eletro novo.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-prata-frente.svg" alt="Geladeira Prata Duplex — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Preta Brilhante" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Preta Brilhante" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento preto brilhante" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex em preto brilhante, acabamento espelhado que renova a cozinha sem trocar o eletro.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-preta-brilhante.svg" alt="Geladeira Preta Brilhante — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Grafite com Dispenser" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Grafite com Dispenser" data-pf-vehicle="Geladeira duplex com dispenser de água" data-pf-material="Envelopamento grafite" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex com dispenser de água envelopada em grafite, recorte preciso ao redor do dispenser e do painel.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-grafite-dispenser.svg" alt="Geladeira Grafite com Dispenser — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Prata — Ângulo Lateral" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Prata — Ângulo Lateral" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento prata" data-pf-city="Vale do Aço · MG" data-pf-desc="Ângulo lateral da geladeira duplex prata, mostrando a cobertura completa da lateral no envelopamento.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-prata-lateral.svg" alt="Geladeira Prata — Ângulo Lateral — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Preta Fosca" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Preta Fosca" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento preto fosco" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex em preto fosco, acabamento moderno e fácil de limpar no dia a dia.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-preta-fosca.svg" alt="Geladeira Preta Fosca — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Grafite Uma Porta" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Grafite Uma Porta" data-pf-vehicle="Geladeira uma porta" data-pf-material="Envelopamento grafite" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira de uma porta renovada em grafite, frente e lateral com visual de inox.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-grafite-uma-porta.svg" alt="Geladeira Grafite Uma Porta — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Grafite — Ângulo" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Grafite — Ângulo" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento grafite" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira duplex grafite vista de ângulo, com o envelopamento cobrindo frente e lateral sem emendas aparentes.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-grafite-angulo.svg" alt="Geladeira Grafite — Ângulo — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Grafite Duplex — Frente" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Grafite Duplex — Frente" data-pf-vehicle="Geladeira duplex" data-pf-material="Envelopamento grafite" data-pf-city="Vale do Aço · MG" data-pf-desc="Frente da geladeira duplex grafite com puxadores e painel preservados no acabamento.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-grafite-frente.svg" alt="Geladeira Grafite Duplex — Frente — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
+            </div>
+          </article>
+          <article class="portfolio-item portfolio-item--tall reveal" tabindex="0" role="button" aria-label="Ampliar Geladeira Prata Uma Porta" data-pf-item data-pf-context="envelopamento de geladeiras" data-pf-label-1="Modelo" data-pf-label-2="Película" data-pf-category="solida" data-pf-cat-label="Residenciais Cor Sólida" data-pf-title="Geladeira Prata Uma Porta" data-pf-vehicle="Geladeira uma porta" data-pf-material="Envelopamento prata" data-pf-city="Vale do Aço · MG" data-pf-desc="Geladeira de uma porta envelopada em prata, renovação completa com visual de eletro novo.">
+            <div class="portfolio-thumb">
+              <img src="assets/geladeiras/geladeira-prata-uma-porta.svg" alt="Geladeira Prata Uma Porta — envelopamento de geladeira pela Valegráfica no Vale do Aço" loading="lazy" decoding="async">
+              <span class="portfolio-cat-badge">Residenciais Cor Sólida</span>
+              <div class="portfolio-thumb-overlay"><span class="portfolio-zoom-pill">Ampliar projeto</span></div>
             </div>
           </article>
         </div>
