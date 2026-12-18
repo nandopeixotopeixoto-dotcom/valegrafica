@@ -1638,3 +1638,8 @@
     text-align: center;
   }
 }
+
+/* Variante horizontal (veículos): comparador 16/9 */
+.before-after--wide.is-slider .before-after-media {
+  aspect-ratio: 16 / 9;
+}
